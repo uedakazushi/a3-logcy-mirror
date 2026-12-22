@@ -1,4 +1,4 @@
-"""2026-12-22 v0.1. Symbolic checks for the three axes and the upper critical point."""
+"""2026-12-22 v0.2. Symbolic checks for the three axes and the upper critical point."""
 from itertools import permutations
 from sympy import Matrix, eye, symbols, expand, hessian, diag, zeros, cancel, sqrt, Rational
 
@@ -65,3 +65,43 @@ P = Rational(1, 12) + D*Z/3 + D*(D-3)*Z**2/3
 assert cancel(P - V/B**2) == 0
 assert cancel(lam*(lam*V+B)-L*(1+L*P)) == 0
 print("Cech defining system and conic transition verified.")
+
+# Lower critical circle and radial field, in real coordinates.
+ell, normal = symbols("ell normal", real=True)
+arm = a*a+b*b+d*d+e*e - 2*ell*(a*d-b*e) + normal**2
+B4 = Matrix([[1, 0, 1, 0], [0, 1, 0, 1],
+             [1, 0, -1, 0], [0, 1, 0, -1]])
+half = hessian(arm, (a,b,d,e,normal))/2
+assert diag(B4, 1).T * half * diag(B4, 1) == diag(
+    2-2*ell, 2+2*ell, 2+2*ell, 2-2*ell, 1)
+assert (half[:4,:4]/2)*B4[:,0] == (1-ell)/2*B4[:,0]
+
+# The geometric change of variables, order three and winding characters.
+from sympy import I, simplify
+u,v,x,y,t = symbols("u v x y t")
+def cycle(u,v,x,y):
+    return u/x,v,y/x,1/x
+a1,b1,z1,z2 = cycle(u,v,x,y)
+assert cancel(a1*b1-1-z1-z2-(u*v-1-x-y)/x) == 0
+assert tuple(map(cancel,cycle(*cycle(*cycle(u,v,x,y))))) == (u,v,x,y)
+for aa,bb in [(1,1),(1,-1),(-1,1),(-1,-1)]:
+    assert (1/(aa*bb),aa,aa/(aa*bb)) == (aa*bb,aa,bb)
+    assert aa*bb*aa*bb == 1
+
+# A+B=UV is preserved by (A,B,U,V) -> (t² A,t² B,t U,t V).
+assert expand(t*u*t*v-(t**2*(x+Rational(1,2))+t**2*(y+Rational(1,2)))
+              -t**2*(u*v-x-y-1)) == 0
+# Crossings and determinants, in the q_i=1 chart.
+for sign in (1,-1):
+    z = (-1+sign*sqrt(3)*I)/2
+    qvals = (z,z.conjugate(),1)
+    assert expand(1+z+z**2) == 0
+    for i,j,k in permutations(axes):
+        w = simplify(qvals[j]/qvals[i])
+        assert simplify(w.conjugate()-qvals[k]/qvals[i]) == 0
+        # Determinant for the two anti-linear graph planes, up to sign.
+        diff = qvals[i]-qvals[j]
+        assert expand(diff*diff.conjugate()) == 3
+        # d Re(1/a) on tangent i to Re(a)=-1/2.
+        assert simplify((-I/w**2).as_real_imag()[0]**2) == Rational(3,4)
+print("Lower normal form, chart cycle, signs, rotation and transverse crossings verified.")

@@ -1,0 +1,205 @@
+% !TeX root = ../a3-logcy-hms.tex
+\section{下位領域の二つの付着写像}\label{sec:handles}
+\begin{theorem}\label{thm:lower}
+$N$ は次の Liouville 領域の完備化と完全シンプレクティック同型である。
+$T^3$ の角を $(\theta_x,\theta_y,\phi)$ とし、余接円板束に
+\[
+ \Lambda_x=\{\theta_x=\pi,\ [p]=[d\theta_x]\},\qquad
+ \Lambda_y=\{\theta_y=\pi,\ [p]=[d\theta_y]\}
+\]
+に沿って、それぞれ $D^2_\phi\times S^1_{\theta_y}$ と
+$D^2_\phi\times S^1_{\theta_x}$ の余接ハンドルを付ける。
+$[p]$ は正の実数倍までの余ベクトルである。
+付着のパラメータは表示通りの積である。これは二つの角の平行移動を除いて
+\cite[Construction 4.7]{GL} の $N_{\mathrm{GL}}$ である。
+\end{theorem}
+
+\subsection{小さい項を同時に消す変形}
+$L$ を十分大きく取り、$\delta=e^{-L/10}$ とする。
+$[0,1]$ で零、$[2,\infty)$ で一の滑らかな単調非減少函数 $\chi$ を取る。
+$0\le\tau\le1$ に対し
+\[
+ g_\tau(z)=\big(1-\tau+\tau\chi(|z|/\delta)\big)z,\qquad
+ H_\tau=1+g_\tau(x)+g_\tau(y),\qquad M_\tau=\{uv=H_\tau\}
+\]
+とする。$\Phi,\lambda$ は周囲の同じ函数と一形式を制限する。
+特に $M_\tau$ の非正則な部分で複素構造の制限は用いない。
+$T_j=\ell(|j|),\ \theta_j=\arg j$ と書けば
+\[
+   \lambda=|u|^2d\arg u+|v|^2d\arg v+T_xd\theta_x+T_yd\theta_y .
+\]
+ここで $|u|^2d\arg u=\operatorname{Im}(\bar u\,du)$ 等と読む。
+
+\begin{lemma}\label{lem:cut}
+$M_\tau$ 上の $\Phi\le c_L$ は滑らかな Liouville 領域の族をなす。
+各ファイバー上で $d\Phi(Z)>0$ が臨界集合の外で成り立つ。
+\end{lemma}
+\begin{proof}
+$\Phi\le1.51L^2$ では
+\begin{equation}\label{eq:small}
+ \min(|x|,|y|)\le\exp\big(-(1-\sqrt{1.51/2})L\big)=o(\delta).
+\end{equation}
+一方が切替帯 $\delta\le |j|\le2\delta$ にあれば他方は $o(\delta)$ である。
+このとき $H_\tau=1+O_{C^2}(\delta)$。微分は $T_x,\theta_x,T_y,\theta_y$ で取り、
+帯で $r\partial_r$ を二回まで $\chi(r/\delta)$ に施しても一様有界であることを使った。
+特に $u,v$ は非零であり、
+\[
+ m=|u|^2-|v|^2,\quad \phi=\arg u,\quad R_\tau=\sqrt{m^2+4|H_\tau|^2}
+\]
+で残る二つの実座標を取れる。この座標で
+\[
+ \lambda=m\,d\phi+\tfrac12(R_\tau-m)d\arg H_\tau+\sum_{j=x,y}T_jd\theta_j,
+ \qquad \Phi=R_\tau+T_x^2+T_y^2 .
+\]
+$H_\tau$ を定数 $1$ に置き換えた量を添字 $*$ で示す。
+$|m|\le1.51L^2,\ |T_j|\le2L,\ |H_\tau|\ge1/2$ なので、
+$\lambda-\lambda_*,\Phi-\Phi_*$ の $C^1$ ノルムは $O(L^k\delta)$
+である（以下 $k$ は増やしてよい固定整数）。
+$d\lambda_*$ は標準形で逆行列は定数であり、摂動後も非退化で
+$Z-Z_*=O(L^k\delta)$。よって帯では
+\[
+ d\Phi(Z)=\frac{m^2}{\sqrt{m^2+4}}+2T_x^2+2T_y^2+O(L^k\delta)>0 .
+\]
+実際、一方の $T_j$ は $0.9L+O(1)$ である。
+
+帯の外では $H_\tau=1+a x+b y$、$0\le a,b\le1$ の定数係数である。
+両係数が零なら $uv=1$、その他では少なくとも一方の偏微分が非零なので
+滑らかな複素部分多様体である。従って $d\lambda$ は非退化で $Z$ は正の定数倍の勾配である。
+境界上の臨界点を除く。$uv\ne0$ なら命題\ref{prop:level}の変分より
+$|u|=|v|$、$|T_x|=a|x|,\ |T_y|=b|y|$ であり、
+非零の項 $a x,b y$ は $H_\tau$ と平行で、同方向の項では $T_j<0$ となる。
+$|x|\ge2\delta$ なら $a=1,\ T_x\ge0.9L$ なので $x$ は $H_\tau$ と逆方向である。
+$|y|=o(\delta)$ より $|x|\le |1+b y|\le1+o(1)$ となり矛盾する。
+$y$ も同様で、両方小さい場合の臨界値は $2+O(\delta)$ にすぎない。
+一方だけが零の $u,v$ は実拡大で除外できる。
+$u=v=0$ では式\eqref{eq:small}より、交換して $x=-1-b y,\ |y|=o(\delta)$ としてよい。
+$\log|y|$ の変分から $|T_y|\le |T_x|\,b|y/x|=O(L\delta)$ で、
+$\Phi=L^2+O(L\delta)$ は境界値より小さい。
+以上はパラメータに一様である。固有性と境界での横断性から族の主張も従う。
+\end{proof}
+
+\subsection{円板族のパラメータ}
+終点 $\tau=1$ では、両半径が $\delta$ 未満なら $uv=1$、
+一方が $2\delta$ 以上なら $uv=1+x$ または $1+y$ である。
+補題\ref{lem:cut}の計算から、臨界集合は最小値 $2$ の
+\[
+ K=\{|x|=|y|=\epsilon,\ u=e^{i\phi},\ v=e^{-i\phi}\}
+\]
+と、値 $L^2$ の二円
+\[
+ B_x=\{x=-1,\ u=v=0,\ |y|=\epsilon\},\qquad B_y\quad(x,y\text{ を交換})
+\]
+だけである。$B_x$ での法方向二次部は
+$|u|^2+|v|^2-2L\operatorname{Re}(uv)+T_y^2$ で、負方向は二次元である。
+$B_y$ も同様である。$\Phi\le3$ は
+$(T_x,T_y,m)$ が運動量である $T^*K$ のファイバー毎に星形の領域である。
+
+$h(r)=r\chi(r/\delta)$、$r_0=e^{1-L}$ とする。$\Phi=3$ から $B_x$ までを
+\begin{equation}\label{eq:disk}
+ D_x=\{x=-r,\ r_0\le r\le1,\ y=\epsilon e^{i\psi},\
+ v=\bar u,\quad |u|^2=1-h(r)\}
+\end{equation}
+で結ぶ。これは滑らかな $D^2\times S^1$ で、$r$ が一に近い所では
+$(u,\psi)$ が座標となる。全体に使える円板の極半径は
+$\rho=\sqrt{(1-r)/(1-r_0)}$ である。$\lambda|_{D_x}=0$ なので Lagrangian で $Z$ が接する。
+$u$ の回転と $v$ の逆回転の対称性、および複素共役から $\phi$ は流に沿って一定である。
+実際、$y$ の因子は直積で静止し、残る因子で共役の固定部分の流を回転すればよい。
+この上で
+\[
+ \frac12\frac{d\Phi}{d\log r}=T_x-rh'(r)>0 .
+\]
+切替帯では $rh'(r)=O(\delta)$、その外では零または $r$ である。
+従って $Z$ は $r$ を増やし、円板中心に向かう。中心での線形化は
+$u$ 方向に $-(L-1)/2$ 倍である。負の法方向を尽くすので、
+安定多様体定理と流の一意性により $D_x$ はこの範囲で安定多様体の全体である。
+$\Phi=3$ における境界は
+\[
+ \theta_x=\pi,\qquad (T_x,T_y,m)=(1,0,0),\qquad
+ (\phi,\theta_y)=(\phi,\psi).
+\]
+交換した $D_y$ でも同じ $\phi$ が潰れる。$D_x,D_y$ は互いに素であり、
+特に底の二トーラスが交わる点でも二つの余方向は異なる。
+
+\subsection{余接ハンドルへの変形}
+\begin{proof}[定理\ref{thm:lower}の証明]
+円板族の近傍を切り出す議論を詳述する。これにより一般の特異な骨格について
+近傍の一意性を仮定せずに済む。$D=D_x,D_y$ の各々で $W=Z|_D$ とする。
+入射襟を固定した Lagrangian 近傍定理によって $T^*D$ の零切断近傍を取り、
+$\theta=p\,dq$ をその標準一形式とする。そこで
+\begin{equation}\label{eq:normal}
+ \lambda=\theta-d\langle p,W(q)\rangle+dF,\qquad F=O(|p|^2)
+\end{equation}
+と書ける。実際、$d\lambda=d\theta$ で、閉一形式の差は零切断への引戻しが零なので
+完全である。さらに零切断上での全余ベクトルとしての値は
+$\iota_W d\theta=-W\,dp$ だから原始函数の一次項も決まる。
+
+襟で $F=0$ とする方法を記す。下端の接触形式を、付着 Legendrian の近傍で
+$dz+\xi\,dq'$ とする。ここで $q'$ は境界の指定された二角である。
+この厳密な形は、Reeb 横断面を Legendrian を含むように取り、その上で
+Lagrangian 近傍定理を適用し、原始形式の完全微分差を Reeb 時間の変更で
+吸収して得る。Liouville 時間を $s$ として $W=\partial_s$、
+$p_s=-e^s z,\ p'=e^s\xi$ と置けば
+\[
+          e^s(dz+\xi\,dq')=p_s\,ds+p'\,dq'-dp_s.
+\]
+この同定を襟の外へ延ばすには、零切断に沿う Lagrangian 補空間を
+襟から延長し、管状近傍写像を選ぶ。補空間の選択は対称形式のアフィン空間である。
+両二形式は零切断上で全接空間において一致し、襟では近傍で一致するので、
+ファイバー縮小による相対原始形式と Moser 法で、より細い襟を固定したまま一致させられる。
+
+式\eqref{eq:normal}で $F$ を線形に零にする。この間、零切断に沿う法方向の
+線形化は $I-(DW)^t$ で不変である。実際、$F$ の二次項が線形化に寄与するのは
+接方向の成分だけである。底に円板の直交座標と円の角を使う。
+中心円の近くではこの法方向の対称部は正定値で、その外では
+$W(\rho^2)<0$ である。従って $A$ を十分大きくすれば
+\[
+                           P=e^{-A\rho^2}|p|^2
+\]
+について、変形中常に $Z(P)>0$ が $0<P\ll1$ で成立する。
+実際、二次部では有界な対称部に $-A W(\rho^2)I$ が加わり、
+三次以上の誤差は管を細くして一様に吸収できる。
+
+こうして $P\le\eta$ の細い管を下端の領域に貼れる。入射縁では下端の外向き座標
+$s$ と管の外向き座標 $P-\eta$ がともに流に沿って増えるので、
+両者の最小値を単調に平滑化して角を丸める。変形前のこの領域と元の上端との間は
+流による襟である。実際、全ての零点は内側にあり、その外のコンパクトな部分で
+$d\Phi(Z)$ は正の下界を持つ。変形後は $W$ を襟を固定して中心へ向かう
+標準放射状場へ補間できる。円板上で $W=-b(\rho^2)\rho\partial_\rho$、
+$b>0$ であり、補間中にも同じ管の評価が使える。必要なら $A$ を最初から
+大きく取る。これはパラメータ付き Legendrian に沿う余接円板束の付着
+（\cite[式 (6.5)]{Seidel}、\cite[Example 4.5]{GL}）である。
+実際、$\theta-d\langle p,W\rangle$ は入射側で上記の接触襟、内部で内向きの
+底ベクトル場を持つ余接束の標準的な代表である。二本は離れているため同時に行える。
+以上と補題\ref{lem:cut}、$L$ の変形で主張を得る。
+\end{proof}
+
+\subsection{次数、向き、一次ホモロジー}\label{sec:branes}
+次数には \cite[式 (2.2.1)]{AS} の留数形式を使う。$u\ne0$ で符号を除き
+$\Omega=d\log x\wedge d\log y\wedge d\log u$ である。
+切替変形中、芯の近くでは正則な $(x,y,u)$ 座標があり、この式で次数を運べる。
+実際、変形全体のシンプレクティック接束の両立概複素構造はその近くで指定でき、
+次数の自明化は初期値とこの近傍での値から区間方向に延ばせる。
+終点の $K$ で位相は一定である。両ハンドルの対
+$(D^2\times S^1,\partial D^2\times S^1)$ は次元二、三の相対胞体を一つずつ持つ。
+従って $H^1(N;\mathbb Z)\to H^1(K;\mathbb Z)$ は単射で、余接束の次数との
+一致は $K$ 上で判定できる。一次ホモロジーでは両方が $\phi$ だけを殺すので
+\begin{equation}\label{eq:winding}
+ H_1(K;\mathbb Z)\twoheadrightarrow H_1(N;\mathbb Z)
+ \xrightarrow{\sim}H_1(M;\mathbb Z)
+ \xrightarrow[\ (\operatorname{wind}x,\operatorname{wind}y)\ ]{\sim}\mathbb Z^2 .
+\end{equation}
+二番目の矢印には指数三の上側ハンドルを使った。最後の座標は変形中ずっと
+$x,y$ が非零であることから従う。
+
+背景類は零とする。余接束の偏極に付随する向きの類は底の $w_2$ の引戻し
+（\cite[§5.3]{GPSmicro}）で、各片は平行化可能である。
+貼合せでは各片での消滅だけでは十分でない。自明化の差は両付着トーラス上の
+$H^1(-;\mathbb Z/2)$ に属し、各受動円の成分は対応するハンドル側の選択で消える。
+残る二成分はともに $\phi$ 上のものである。二つの局所図式は受動因子を除けば
+同一のパラメータ付き積であり、両方に同一の向きの規約を使う。
+従ってこの二成分は等しい。具体的には円板の極座標枠と直交枠の差は
+$\phi$ の一周でともに一回転し、余法線と襟の交換は角に依存しない。
+従って差の対は $H^1(K;\mathbb Z/2)$ の像で、Mayer--Vietoris 境界は零である。
+これで両図式に同じ符号の中心を使える。両者共通の符号の変更は指標 $t$ の
+同時の符号変更で吸収し、以下 $t=-1$ を採用する。
+各対象の整数シフトを正規化する問題は別に残る。
