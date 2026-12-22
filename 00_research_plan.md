@@ -2,7 +2,7 @@
 
 2026-12-22 / v0.3
 
-[主原稿](papers/a3-logcy-hms.tex) · [研究ノートと文献比較](01_research_notes.md) · [代数側の第30節](https://github.com/uedakazushi/a3-logcy/blob/f3b85034d9973d2821f1c7e505ffece82e556092/papers/sections/torus.tex)
+[主原稿](papers/a3-logcy-mirror.tex) · [研究ノートと文献比較](01_research_notes.md) · [代数側の第30節](https://github.com/uedakazushi/a3-logcy/blob/f3b85034d9973d2821f1c7e505ffece82e556092/papers/sections/torus.tex)
 
 ## 何を解くか
 
@@ -43,6 +43,6 @@ $X=\{x_1x_2x_3\ne1\}$、$L_i$ は第 $i$ 座標軸、$V_i=X\setminus L_i$ とす
 ## 共通の研究原則と保存許可
 
 - 研究の価値、理解、新規性、応用、正確性、実現性に応じ目標を改訂し、理由と元の目標の解決範囲を記す。証明・仮定付き・未完・予想・計算を区別し、誤りがあれば依存する主張、要約と hub も直す。
-- [research-hub](https://github.com/uedakazushi/research-hub) の該当項目、本方針、[AGENTS.md](AGENTS.md) から再開する。正本はこの repo の main。主原稿は papers/a3-logcy-hms.tex。日本語 LuaLaTeX で一次資料、仮定、証明の所在を明示する。ノートには有効な計算、例、難点、比較を保つ。日付・版、参照・組版設定・再現手順を合わせ、履歴・旧版・中間出力を含めない。数学的内容と再現資産は保持する。
+- [research-hub](https://github.com/uedakazushi/research-hub) の該当項目、本方針、[AGENTS.md](AGENTS.md) から再開する。正本はこの repo の main。主原稿は papers/a3-logcy-mirror.tex。日本語 LuaLaTeX で一次資料、仮定、証明の所在を明示する。ノートには有効な計算、例、難点、比較を保つ。日付・版、参照・組版設定・再現手順を合わせ、履歴・旧版・中間出力を含めない。数学的内容と再現資産は保持する。
 - 区切りごとに承諾を求めず通常コミットと main への push を行う。長時間では15〜30分を目安にし、並行変更を保つ。force push、Actions の起動・追加、PDF の追跡はしない。Library は push 不能時の緊急保存または別途指定時に使い、既存ファイルを無断で削除しない。
 - 原稿、ノート、方針、README を先に保存し、hub の最新内容に到達点・確実性・未解決の核心・次手・依存・再開先・実確認日を反映する。生成、論理点検、計算、形式証明、組版、対象 repo と hub の保存を別々に確認する。

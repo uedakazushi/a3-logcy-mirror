@@ -2,7 +2,7 @@
 
 2026-12-22 / v0.3　日本語公表用原稿
 
-[研究方針](00_research_plan.md) → [主原稿](papers/a3-logcy-hms.tex) → [研究ノート・文献比較](01_research_notes.md) · [作業指示](AGENTS.md)
+[研究方針](00_research_plan.md) → [主原稿](papers/a3-logcy-mirror.tex) → [研究ノート・文献比較](01_research_notes.md) · [作業指示](AGENTS.md)
 
 ## 座標軸の除去と Weinstein ハンドルの余芯
 
@@ -23,7 +23,7 @@ $x_1x_2x_3\ne1$ から座標軸を一本除いても正則函数環は変わら�
 日本語フォントと LuaTeX-ja を含む TeX Live または MacTeX、BibTeX、latexmk、Python 3、SymPy（確認版1.14.0）を用いる。repo 直下で実行する。
 
 ```sh
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/a3-logcy-hms.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/a3-logcy-mirror.tex"
 python -B checks/coordinates.py
 ```
 
