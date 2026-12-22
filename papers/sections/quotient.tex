@@ -1,0 +1,151 @@
+% !TeX root = ../a3-logcy-hms.tex
+\section{ハンドル除去の関手と有限生成性}\label{sec:quotient}
+\begin{proof}[定理\ref{thm:main}の証明]
+補題\ref{lem:simul}の同型で三本を共通模型に移す。
+(1) は命題\ref{prop:two}と補題\ref{lem:angles}である。
+命題\ref{lem:sign}の番号付けを施し、定理\ref{thm:object}の共通のシフトを
+外側の同値から引けば (2) を得る。
+
+(3) について、$N^0$ は内部での小摂動の後 Weinstein であり、
+命題\ref{prop:level}によりその外の差のコボルディズムも Weinstein である。
+従って \cite[Proposition 11.2]{GPS} から、$\mathrm{res}_i$ は
+$\thick(C_i)$ を核とする商を冪等完備化したものである。
+一方 (2) と第\ref{sec:kernel}節の局所化より
+\[
+ \mathcal F(\thick(C_i))=\thick(\OO_{L_i})=\Perf_{L_i}(X),\qquad
+ \left(\Perf(X)/\Perf_{L_i}(X)\right)^\pi\simeq\Perf(V_i).
+\]
+従って商の普遍性から $\mathcal F_i$ と関手の自然同値が得られる。
+この手続きで $\mathcal F$ は三つの商に共通である。
+\end{proof}
+
+\begin{corollary}\label{cor:intersection}
+$i\ne j$ に対し二つの制限の核の交わりは $\Perf_{\{0\}}(X)$ に対応する。
+また余芯の間の次数一の二射の積は、三本の添字が相異なるときは両射が非零なら
+非零であり、同じ余芯に戻るときは零である。
+\end{corollary}
+\begin{proof}
+第一の主張は台の交わりから、第二の主張は第\ref{sec:products}項の鎖写像から従う。
+\end{proof}
+
+\subsection{同値を別に選んだとき}
+\begin{corollary}\label{thm:quot}
+元の包含 $N^0\subset M$ について、外側と内側の次数付き同値を
+$\Perf(X)$ および $\Perf(V_3)$ への任意の同値に取り替えると、
+制限は一意な $\sigma\in\operatorname{Aut}_\C(R),\ d\in\mathbb Z$ により
+$j_3^*\circ(\Spec\sigma)^*[d]$ と表される。
+核の台は $(\Spec\sigma)(L_3)$ である。
+\end{corollary}
+\begin{proof}
+核は一対象で厚生成され、商の冪等完備化は $\Perf(V_3)$ に同値なので
+命題\ref{prop:rigidity}が適用できる。
+\end{proof}
+例えば定理\ref{thm:lower}の二射線模型に
+\cite[Theorem 4.12]{GL} の同値を整合する次数、向き、係数で取る場合にも、
+この系は同じ形で適用される。$V_3$ は滑らかなので有界連接導来圏は
+完全複体の圏と一致する。下側を固定して上側を一度取り直せば関手は
+$j_3^*$ となる。二つの文献から独立に選んだ座標の間の単元倍やシフトの
+具体値を主定理は指定しない。とくに、局所系の作用だけでは
+$x_i$ と $t^m x_i$ を識別できない。
+
+\subsection{シンプレクティックコホモロジーの計算}
+$L_i$ が $a=b=0$ で定まるとし、$Q=R_{ab}/(R_a+R_b)$ と置く。
+平面の原点の除去で同じ形の加群を用いる
+\cite[Example 3.10, Theorem 3.11 の証明]{Ice} と比較されたい。
+
+\begin{proposition}\label{cor:finite}
+本稿の次数で $SH^0(N)\simeq R$ であり、$R$ 加群として
+\begin{equation}\label{eq:sh}
+             SH^j(N)\simeq R^{\binom{3}{j}}\oplus Q^{\binom{3}{j-1}} .
+\end{equation}
+ここで $k\notin[0,3]$ なら $\binom{3}{k}=0$ とする。
+$R$ 上有限生成でないのはちょうど $1\le j\le4$ である。
+\end{proposition}
+\begin{proof}
+有限型 Weinstein 多様体の開閉写像について
+\cite[Theorem 1.4]{CDGG} が非退化性を与える。従って
+\cite[Theorem 1.1]{Gan} の閉開写像と森田不変性から、環として
+\[
+ SH^*(N)\simeq\HH^*(\W^\pi(N))\simeq\HH^*(\Perf(V_i))
+ \simeq\Ext^*_{V_i\times V_i}(\OO_\Delta,\OO_\Delta)
+\]
+となる。最後は第\ref{sec:kernel}節と同じ対角核による記述である。
+$V_i$ は $\A^3$ の開部分なので、三つの差座標の Koszul 分解を
+$V_i\times V_i$ に制限して $\OO_\Delta$ の分解を得る。
+$\OO_\Delta$ への内部 Hom を取ると微分は零になる。
+従って次数 $j$ では、$0\le k\le3$ に対する
+$H^{j-k}(V_i,\OO)^{\binom{3}{k}}$ の直和を得る。
+次数零の作用はスカラー作用であるから、第\ref{sec:products}項の計算で
+式\eqref{eq:sh}を得る。
+
+$Q$ の各元は $a$ のある冪で消えるが、$[1/(a^n b)]$ は $a^{n-1}$ で消えない。
+実際、残る $[1/(ab)]$ は $x_i=0$ に特殊化すると二変数の Laurent 多項式の
+両指数が負の項である。よって一様な冪は存在せず、有限生成ではない。
+\end{proof}
+
+\begin{corollary}\label{cor:criterion}
+\cite[Theorem 4.1]{Ice} の条件 (H1), (H2) だけでは同定理の結論は成立しない。
+\end{corollary}
+\begin{proof}
+同定理の $A$ を $R$、乗法系を $\{1\}$ とし、元の包含に対する外側の同値を
+$(f_i^{-1})_*\circ\mathcal F^{-1}$ とする。部分環に $R_a,R_b\subset\operatorname{Frac}R$ を取り、
+内側からの二関手に $\mathcal F_i$ の後でそれぞれの主開集合へ制限する関手を取る。
+$R_a\cap R_b=R$ であり、定理\ref{thm:main}の図式により合成は対応する
+スカラー拡大である。これが (H1) であり、(H2) は単位元について自明である。
+結論が成り立てばこの乗法系の局所化は恒等なので制限は同値となるが、
+非零な $C$ が核に入る。欠けている (H3) は命題\ref{cor:finite}で否定した。
+\end{proof}
+この例では、制限した一対象の自己準同型に命題\ref{prop:massey}の積が残る。
+消えた軸の方程式はその積の不定性イデアルからも復元できる。
+
+\subsection{次数の選択に依存しない障害}
+式\eqref{eq:sh}から直ちに、次数を忘れた全代数も $\C$ 上有限生成でないと分かる。
+実際、有限生成系があれば各元を斉次成分に分けて斉次生成系を得る。
+負次数がないから次数一は有限個の元で次数零上生成されてしまう。
+次の補題は、別の次数で各次数ごとの有限性だけを課した場合も扱う。
+
+\begin{lemma}\label{lem:ungraded}
+結合代数 $B=\bigoplus_j SH^j(N)$ の次数を忘れる。
+これに非負整数次数 $B=\bigoplus_{d\ge0}B_d$ で、
+$B_0$ が可換 Noether 環、各 $B_d$ が有限生成 $B_0$ 加群となるものは存在しない。
+\end{lemma}
+\begin{proof}
+元の次数で $J=\bigoplus_{j>0}SH^j(N)$ と置くと $J^5=0$ であり、
+$B/J=R$ は整域である。従って $J$ は冪零元全体として、結合代数から決まる。
+別の非負次数があれば、そのスカラー作用が $J$ を保つため $J$ は斉次である
+（各元の有限個の斉次成分を Vandermonde 行列で取り出す）。
+従って $R$ にも非負次数が入る。整域なので零でない元の最高次数は
+積に関して加法的である。単元 $t$ の最高次数は零であり、
+$x_1x_2x_3=1+t$ から全ての $x_i$ も次数零に属する。
+よって $B_0\to R$ は全射である。
+
+$J/J^2$ は左 $R$ 加群であり、新しい次数分解は $R$ 線形である。
+仮定の下でその各成分は有限生成 $B_0$ 加群の部分商なので有限生成 $R$ 加群となる。
+一方、元の次数一は $J^2$ と交わらないから、
+式\eqref{eq:sh}により $J/J^2$ には $Q$ が $R$ 部分加群として入る。
+$Q$ 上の $a$ 倍は全射で、しかも局所冪零である。
+従って有限生成 $R$ 加群への任意の $R$ 線形写像は $Q$ 上で零になる。
+実際、像は Noether 性から有限生成なのである一つの $a^n$ で消え、
+その $a^n$ による乗法が同時に全射である。各斉次成分への射影に適用すれば
+$Q=0$ となり矛盾する。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:obstruction}の証明]
+仮にそのような $Y$ があれば、体積形式 $\eta$ で $SH^*(Y)$ に次数を入れる。
+Ganatra--Pomerleano \cite[Theorem 1.1, 式 (3.30)]{GP} の乗法的スペクトル系列で
+境界の周りの巻数 $\mathbf v\ge0$ に対応する項の全次数は
+\[
+                    \deg c+2\sum_\nu(1-a_\nu)v_\nu
+\]
+である。$c$ は対応する開成層の実法トーラス束上のコホモロジー類である。
+従って負の次数には寄与がない。さらに
+\cite[Corollary 4.22]{Pom} と \cite[Lemma 4.4 とその証明]{Ice} より
+$SH^0(Y)$ は有限生成可換 $\C$ 代数で、各 $SH^d(Y)$ はその上有限生成である。
+ここで後者の議論は $a_\nu<1$ の方向の $v_\nu$ が各全次数で有界であり、
+残る方向を次数零の永久サイクルで生成できることを使う。
+全ての $a_\nu=1$ の場合は \cite[Theorem 1.1]{Pom} が全代数の加群有限性を与える。
+
+完全シンプレクティック同型で次数を忘れたシンプレクティックコホモロジー環が
+同型となる。従って $\eta$ の与える次数を $B$ に移せば補題\ref{lem:ungraded}に反する。
+この議論では $\eta$ による次数が $\Omega$ からの次数と一致する必要はない。
+\end{proof}

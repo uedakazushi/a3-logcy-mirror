@@ -1,4 +1,4 @@
-"""2026-12-22 v0.2. Symbolic checks for the three axes and the upper critical point."""
+"""2026-12-22 v0.3. Symbolic checks for the three axes and the upper critical point."""
 from itertools import permutations
 from sympy import Matrix, eye, symbols, expand, hessian, diag, zeros, cancel, sqrt, Rational, I, simplify
 
@@ -109,3 +109,32 @@ for sign in (1,-1):
         # d Re(1/a) on tangent i to Re(a)=-1/2.
         assert simplify((-I/w**2).as_real_imag()[0]**2) == Rational(3,4)
 print("Lower normal form, chart cycle, signs, rotation and transverse crossings verified.")
+
+# On winding characters take columns (alpha,beta)^t in additive notation.
+# The monomial change of coordinates F_1=P pulls them back by this matrix.
+Pstar = Matrix([[-1,-1],[1,0]])
+swap = Matrix([[0,1],[1,0]])
+weights = Matrix([[1,0],[0,1],[-1,-1]])
+assert Pstar**3 == eye(2)
+assert weights*Pstar == weights[[2,0,1],:]
+assert weights*swap == weights[[1,0,2],:]
+for idx, exponent in enumerate([1, 2, 0]):
+    assert weights[2,:]*Pstar**(-exponent) == weights[idx,:]
+
+# The same complex scalar rotates all three real tangent directions.
+for sign in (1,-1):
+    zeta = (-1 + sign*sqrt(3)*I)/2
+    rho = (sign + sqrt(3)*I)/2
+    assert expand(rho*rho - zeta) == 0
+    assert simplify(zeta**2/rho) == -sign
+    qvals = (zeta,zeta.conjugate(),1)
+    for idx in range(3):
+        nxt = (idx+1) % 3
+        assert expand(qvals[nxt] - rho**2*qvals[idx]) == 0
+
+# On the x cap the coefficient of d(theta_x) of lambda is T-h.
+T, h, hdot = symbols('T h hdot')
+speed = (T-h)*(1-h)/(1-h+h*hdot)
+assert cancel(speed*(1 + h*hdot/(1-h)) - (T-h)) == 0
+assert cancel((-h*speed/(2*(1-h))).subs(hdot,h)).subs(h,1) == (1-T)/2
+print("Integral weights, inverse chart labels, both tangent rotations and cap speed verified.")
