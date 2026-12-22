@@ -1,6 +1,6 @@
 """2026-12-22 v0.2. Symbolic checks for the three axes and the upper critical point."""
 from itertools import permutations
-from sympy import Matrix, eye, symbols, expand, hessian, diag, zeros, cancel, sqrt, Rational
+from sympy import Matrix, eye, symbols, expand, hessian, diag, zeros, cancel, sqrt, Rational, I, simplify
 
 if not __debug__:
     raise RuntimeError("Run without -O")
@@ -77,16 +77,20 @@ assert diag(B4, 1).T * half * diag(B4, 1) == diag(
 assert (half[:4,:4]/2)*B4[:,0] == (1-ell)/2*B4[:,0]
 
 # The geometric change of variables, order three and winding characters.
-from sympy import I, simplify
 u,v,x,y,t = symbols("u v x y t")
-def cycle(u,v,x,y):
-    return u/x,v,y/x,1/x
+
+
+def cycle(u, v, x, y):
+    return u/x, v, y/x, 1/x
+
+
 a1,b1,z1,z2 = cycle(u,v,x,y)
 assert cancel(a1*b1-1-z1-z2-(u*v-1-x-y)/x) == 0
 assert tuple(map(cancel,cycle(*cycle(*cycle(u,v,x,y))))) == (u,v,x,y)
 for aa,bb in [(1,1),(1,-1),(-1,1),(-1,-1)]:
-    assert (1/(aa*bb),aa,aa/(aa*bb)) == (aa*bb,aa,bb)
-    assert aa*bb*aa*bb == 1
+    pulled = (Rational(1, aa*bb), aa, Rational(aa, aa*bb))
+    assert pulled == (aa*bb, aa, bb)
+    assert pulled[0]*pulled[1]*pulled[2] == 1
 
 # A+B=UV is preserved by (A,B,U,V) -> (t² A,t² B,t U,t V).
 assert expand(t*u*t*v-(t**2*(x+Rational(1,2))+t**2*(y+Rational(1,2)))
