@@ -1,0 +1,321 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+\setlength{\emergencystretch}{2em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\W}{\mathcal W}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\thick}{thick}
+\DeclareMathOperator{\HH}{HH}
+\DeclareMathOperator{\HW}{HW}
+\DeclareMathOperator{\id}{id}
+\title{直線の除去と三次元のホモロジー的ミラー対称性\\
+\large 余芯の台、三本の座標軸と一つの臨界ハンドル}
+\author{}
+\date{2026年12月22日\quad v0.1（研究草稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+三変数の積が一となる超曲面の補空間から座標軸を一本除く。
+この開埋め込みの鏡として、円錐曲線束の具体的な部分領域への制限を考える。
+一つの臨界ハンドルを隔離する強多重劣調和函数を与え、
+下位領域の圏が所期の圏ならば、余芯が生成する厚部分圏は座標変換を除いて
+決まることを示す。余芯そのものを決定する十分条件と、三本の軸を同時に
+扱うときに必要な Yoneda 積を求め、制限した構造層の非自明な三重積を計算する。下位領域の同定と標識を保つ
+制限関手の比較は未解決である。
+\end{abstract}
+
+\section{Introduction}
+複素数体上で
+\[
+ t=x_1x_2x_3-1,\qquad R=\C[x_1,x_2,x_3,t^{-1}],\qquad X=\Spec R,
+ \qquad V_i=X\setminus L_i
+\]
+と置く。$L_i$ は第 $i$ 座標軸とする。この例は \cite[定理1.1(3)、第7、30節]{A3}
+の定数多項式の場合である。以下の議論にその分類の網羅性は使わない。
+$X$ と $V_i$ の正則函数環は同じである。一方、開埋め込み $j_i:V_i\to X$
+による制限は $\OO_{L_i}$ を零にする。鏡においてこの一つの操作を追跡したい。
+$\W^\pi$ は $\C$ 係数、整数次数付き wrapped Fukaya 圏を三角化し
+冪等完備化したものとし、圏と関手の比較は dg または $A_\infty$ の増強を保つ。
+
+\subsection{既知の二つの圏と比較すべき射}
+第一の端点は
+\[
+ M=\{uv=1+x+y\}\subset\C^2\times(\C^*)^2,\qquad
+                      \W^\pi(M)\simeq\Perf(X)
+\]
+である。Abouzaid--Sylvan \cite[Theorem 1.2]{AS} の記号で $M=X_{1,2}$、
+$X=X_{2,1}$ である。Chan--Pomerleano--Ueda
+\cite[Theorems 1.2, 1.6]{CPU} の切断の自己準同型環と生成も参照されたい。
+幾何的な標識の比較では、同値の選択、次数と符号を固定する必要がある。
+
+第二の端点では $i=3$ とする。$(\A^2_{x_1,x_2}\setminus\{0\})\times\Gm\ (\text{座標 }t)$
+の二つの境界上で、それぞれ $x_j=0,\ t=-1$ を吹き、境界の狭義変換を除く。
+$x_1\ne0$ では $x_3=(1+t)/(x_1x_2)$ を加え、$x_2\ne0$ でも同様なので
+内部はちょうど $V_3$ となる。これは Gammage--Le
+\cite[Constructions 2.6, 2.12, Theorem 4.12]{GL} の二射線の模型である。
+実際、格子の基底を $e_1,e_2,e_3$、非凍結ベクトルを $e_1,e_2$ とし、
+$\sigma(e_1,e_2)=0,\ \sigma(e_1,e_3)=\sigma(e_2,e_3)=1$
+と置き、重みを全て一とすれば、同じ指標 $t$ が両方の中心を切る。符号を反転しても中心は変わらない。
+従って同論文は $V_3$ に対する Weinstein 模型 $N_{\mathrm{GL}}$ を与える。
+この種では二つの交換方向の像が同じで階数は一である。
+Hlavinka \cite[Theorem 1.5]{Hl} の really full rank を仮定する関手性や
+Hu--Shende \cite{HS} の full rank の結果を、この表示にそのまま適用できない。
+この計算から別の種での実現可能性までは判定できない。
+
+Sylvan \cite[Example 1.4]{Sy} は平面から原点を除く操作に対し三点穿孔球面の
+二つの脚を用いた部分領域を考察している。ここでは $x_1=x_2=0$ が
+$t=-1$ という一つの単元値に入り、直線方向を含めた三次元全体で射を比較する。
+境界でハンドルを一つ加えるとき、内側と差のコボルディズムがともに
+Weinstein なら、Ganatra--Pardon--Shende \cite[§11.1, Proposition 11.2]{GPS}
+の制限は外側の余芯による商である。これを用いるための具体的な候補を
+第\ref{sec:level}節で作る。下位領域が $N_{\mathrm{GL}}$ と一致することは
+二つの端点の既知結果からは従わない。
+
+\begin{conjecture}[標識付きの局所化]\label{conj:mark}
+第\ref{sec:level}節の下位領域の完備化 $N$ に対し、上の同値を適切に選ぶと
+\[
+\begin{array}{ccc}
+ \W^\pi(M)&\xrightarrow{\ \mathrm{res}\ }&\W^\pi(N)\\
+ \big\downarrow{\scriptstyle\sim}&&\big\downarrow{\scriptstyle\sim}\\
+ \Perf(X)&\xrightarrow{\ j_3^*\ }&\Perf(V_3)
+\end{array}
+\]
+がホモトピー可換となる。ここで上段は \cite[式 (11.5)]{GPS} の制限である。
+右縦は二射線の模型との幾何的比較から取り、稠密トーラスの三指標
+$(x_1,x_2,t)$ の同定を両側で揃える。外側の余芯は左縦でシフトを除き
+$\OO_{L_3}$ に写る。
+\end{conjecture}
+以下では、標識を忘れた商の認識、余芯一個の認識、幾何的なハンドルの切出しを分ける。
+予想のうち第一の問題は下位領域の圏の同定に帰着する。
+
+\section{台と局所化の認識}\label{sec:kernel}
+滑らかな有限型の準アフィン多様体 $W$ について
+\[
+ B=\HH^0(\Perf(W))=\Gamma(W,\OO_W)
+\]
+とする。実際、導来森田理論で恒等関手の核は対角層で、
+次数零の自己準同型は正則函数である
+（\cite[Theorem 8.9, Corollary 8.12 とその直後]{Toen}。
+完全複体から余極限を保つ関手への延長を用いる）。
+以下では $B$ が有限生成の場合だけ使う。
+
+\begin{lemma}\label{lem:detect}
+$\Spec B$ の閉点 $b$ が $W$ の像に入ることと、
+$0\ne E\in\Perf(W)$ で $\mathfrak m_b\cdot\id_E=0$ となるものがあることは同値である。
+\end{lemma}
+\begin{proof}
+像に入るなら点層を取る。逆に $E$ のあるコホモロジー層の台の閉点 $w$ を取れば、
+$\mathfrak m_b$ の各元はその茎に零として作用する。$w$ で可逆な元は
+そのように作用できないので $w$ の像は $b$ である。
+\end{proof}
+
+\begin{proposition}\label{prop:support}
+$\Perf(X)$ の有限個の対象 $C_1,\ldots,C_m$ が生成する厚部分圏を $\mathcal K$ とする。
+商の冪等完備化が $\Perf(V_i)$ に $\C$ 線形森田同値なら、
+$X$ のある自己同型により $\mathcal K$ は
+$\Perf_{L_i}(X)=\thick(\OO_{L_i})$ に移る。
+従って両端の同値を選び直せば、商関手は $j_i^*$ となる。
+\end{proposition}
+\begin{proof}
+$Z=\bigcup\Supp C_j$ は閉集合である。$\OO_X$ が生成するので任意の厚部分圏は
+テンソルイデアルであり、\cite[Theorem 3.15]{Th} から $\mathcal K=\Perf_Z(X)$。
+$W=X\setminus Z$ とすると、完全複体の局所化により
+\[
+              (\Perf(X)/\mathcal K)^\pi\simeq\Perf(W).
+\]
+この場合の局所化を確認する。$Z=V(g_1,\ldots,g_r)$ を有限個の函数で切る
+（ここで生成函数の個数は対象の個数と独立である）。
+準連接導来圏の制限は開埋め込みの導来直像を充満忠実な右随伴に持つ。
+核は $g_j$ の Koszul 複体が局所化部分圏として生成する。
+実際、台が $Z$ にある複体に各 $g_j$ の反転のファイバー
+$\operatorname{fib}(R\to R[1/g_j])$ を順にテンソルしても変わらない。
+これらの積は各冪の Koszul 複体のシフトの余極限であり、各冪は
+錐の反復で得られる。$R$ が全体を生成するので核の主張が従う。
+コンパクト対象に戻り冪等完備化すると上式を得る
+（安定圏の商と Ind 完備化について \cite[§5.1]{BGT}）。
+ここで $W$ は有限個の主開集合で覆われ、制限と導来直像は直和を保つ。
+
+$R$ は階乗環である。もし $Z$ が素因子を含めば、その方程式が $W$ の新たな単元になり、
+$t$ と独立になる。これは $\HH^0$ の同型と
+$\Gamma(V_i,\OO)^*/\C^*=\langle t\rangle$（$t$ の生成する無限巡回群）
+に反する。よって余次元二以上であり、正規性から $\Gamma(W,\OO)=R$。
+両側の $\HH^0$ の同型は $X$ の自己同型を与える。補題\ref{lem:detect}を用いると
+これが二つの開部分を同定する。閉点集合で比較してよいのは有限型だからである。
+再び \cite[Theorem 3.15]{Th} を使うと厚生成の主張も従う。
+\end{proof}
+
+\begin{corollary}\label{cor:handle}
+内側と差が Weinstein の包含について、外側の圏が $\Perf(X)$、内側の圏が
+$\Perf(V_i)$ に同値で外側の臨界ハンドルが一つなら、その余芯 $C$ は
+自己同型による調整後に台が $L_i$ である。さらに $\HW^0(C,C)$ が可換被約で
+非自明な冪等元を持たなければ $C$ は $\OO_{L_i}$ のシフトに対応する。
+\end{corollary}
+\begin{proof}
+台は \cite[Proposition 11.2]{GPS} と命題\ref{prop:support}から従う。
+像を $E$、$L_i$ の定義イデアルを $(a,b)$ とする。
+有限生成 $R$ 加群 $\End^0(E)$ は $L_i$ に台を持つので $a,b$ の作用は冪零であり、
+被約性から零になる。二つの錐を順に取ると
+$E\otimes_R^{\mathbf L}R/(a,b)$ は $E$ を直和因子に持つ。
+$\C[x_i]$ は遺伝環なので、このテンソル積は $R$ 上でも
+有限生成 $\C[x_i]$ 加群のシフトの有限直和に分解する。
+その次数零の自己準同型環で異なるシフトの間の成分は、
+正次数の Ext から来る狭義三角の冪零イデアルをなす。
+$E$ への射影は対角部の冪等元と共役である。実際、冪零イデアルを法として
+等しい冪等元 $e,f$ に対し $ef+(1-e)(1-f)$ が可逆で両者を絡める。
+従って $E$ も同じ種類の直和である。直既約性と台の条件より
+単項イデアル整域上の階数一自由加群のシフトしか残らない。
+\end{proof}
+この結論は、最初に固定した同値が特定の軸を選ぶことや、関手の同型を
+三本同時に取れることを意味しない。
+
+\subsection{複数の余芯を比較する試験}
+$E_i=\OO_{L_i}$ とする。Koszul 分解から
+\[
+ \Ext^*_X(E_i,E_i)=\C[x_i]\otimes\bigwedge\nolimits^*\C^2,\qquad
+ \dim_\C\Ext^k_X(E_i,E_j)=
+ \begin{cases}1&k=1,2,\\0&\text{その他}\end{cases}\quad(i\ne j).
+\]
+後者では一つの変数が $L_j$ 上で座標、もう一つが零となる。
+相異なる $i,j,k$ に対し、二つの次数一の射の積
+$\Ext^1(E_j,E_k)\otimes\Ext^1(E_i,E_j)\to\Ext^2(E_i,E_k)$ は非零である。
+実際、$L_i$ の Koszul 分解の生成元を $e_j,e_k$、$d(e_j)=x_j$ 等とすると、
+$L_j$ の分解への次数一の射は
+$e_j\mapsto1,\ e_k\mapsto0,\ e_j\wedge e_k\mapsto e_k$ と取れる。
+これは $d\phi+\phi d=0$ を満たし、次の射との合成は最高外積を $1$ に送る。
+一方、$i$ に戻る次数一の射との積は零である。
+また $V_i=D(a)\cup D(b)$ の計算は
+\[
+ H^0(V_i,\OO)=R,\qquad H^1(V_i,\OO)=R_{ab}/(R_a+R_b)
+\]
+を与える。後者は $1/(ab)$ の類を含み、その台は $L_i$ である。
+従って制限した構造層の自己準同型を次数零だけ調べても局所化は検出できない。
+
+\begin{proposition}[制限像の三重積]\label{prop:massey}
+$A=\operatorname{RHom}_{V_i}(\OO,\OO)$ は形式的でない。
+$\xi=[1/(ab)]\in H^1(A)$ とすれば、以下の符号規約で
+\[
+            \langle a,\xi,b\rangle=1+(a,b)\ \subset\ R=H^0(A).
+\]
+\end{proposition}
+\begin{proof}
+二開集合に関する正規化した Čech 複体
+$A^0=R_a\oplus R_b,\ A^1=R_{ab},\ d(f,g)=g-f$
+に Alexander--Whitney 積を入れる。各交わりはアフィンなので
+これは構造層の導来大域切断の結合的モデルである。
+次数零は左からは第一成分、右からは第二成分で次数一に作用する。
+$z=1/(ab)$ とし、$h=(0,1/b)$、$k=(-1/a,0)$ と置くと
+$dh=az,\ dk=zb$ である。$hb-ak=(1,1)$ は閉じており、
+$h,k$ の選択の不定性はちょうど $bR+aR$ である。
+これは真のイデアルなので積は零を含まない。微分零のコホモロジー代数では
+定義された三重積は零を含むため、形式性に反する。
+\end{proof}
+これは制限した切断の wrapped Floer 複体について、次数と二項積の比較に
+加えて要求される検査である。余芯自身の自己準同型と混同してはならない。
+
+\section{一つの臨界ハンドルの切出し}\label{sec:level}
+$\ell(r)=10+\log r,\ \epsilon=e^{-10}$ とし、$M$ 上で
+\[
+ \Phi=|u|^2+|v|^2+\ell(|x|)^2+\ell(|y|)^2
+\]
+と置く。対数座標での Levi 形式から強多重劣調和であり、固有である。
+正則な劣位集合にはこの函数の Stein 構造に付随する Liouville 形式を入れる。
+
+\begin{proposition}\label{prop:level}
+$\Phi\ge150$ にある臨界点は $u=v=0,\ x=y=-1/2$ のみで、指数は三である。
+従って $\{\Phi\le150\}$ の内部だけで十分小さい Morse 摂動を施すと、
+その外から任意の十分高い正則レベルまでの差は一つの臨界ハンドルを持つ
+Weinstein コボルディズムとなる。
+\end{proposition}
+\begin{proof}
+$h(r)=\ell(r)/r,\ F=1+x+y$ とする。$uv\ne0$ では
+$(u,v)\mapsto(e^s u,e^{-s}v)$ の変分から $|u|=|v|$ である。
+従って $2|F|+\ell(|x|)^2+\ell(|y|)^2$ の臨界点を調べればよい。
+$x,y$ の偏角の変分により両方とも $F$ と平行で、$F-x-y=1$ から全て実である。
+半径方向に微分すると $|h(r)|=1$、$F$ と同符号の変数は $r<\epsilon$ である。
+よって $F<0$ は不可能で、$0<F\le1+2\epsilon$、負の変数も絶対値が
+$1+2\epsilon$ 以下である。$\left|\ell(r)\right|=r<2$ より $\Phi<11$。
+$uv=0$ で一方だけが非零なら上の実拡大で臨界点にならない。
+
+$u=v=0$ では $x+y=-1$ で、
+\[
+                 \ell(|x|)/x=\ell(|y|)/y .
+\]
+両辺が零なら $|x|=|y|=\epsilon$ で不可能であり、従って $x,y$ は実である。
+両方が負で $a=\min(|x|,|y|)<1/2$ なら $h(a)=h(1-a)$。
+$h$ は $e\epsilon$ まで増加しその後減少する。
+$h(2\epsilon)>h(1/2)$ なので $a<2\epsilon$ である。
+異符号なら正の方の絶対値 $a$ は $\epsilon$ 未満である。
+どちらも他方の絶対値は $b=1\pm a$ で、$|\ell(a)|=a h(b)<1$、
+$\ell(b)<11$ だから $\Phi<122$ である。
+
+残った点の値は $2c^2>150$、$c=10-\log 2$ である。
+$x=-1/2+w,\ y=-1/2-w+uv$ と書くと二次部は
+\[
+ |u|^2+|v|^2-4c\,\operatorname{Re}(uv)
+ +8\bigl((1-c)(\operatorname{Re}w)^2+c(\operatorname{Im}w)^2\bigr).
+\]
+$u,v$ で二つ、$w$ で一つの負方向を持つ。下位の臨界集合は内部のコンパクト集合に
+含まれ、強多重劣調和性を保った摂動で Morse にできる。
+Stein の Morse 函数に付随する Weinstein 構造を用いれば結論を得る
+（\cite{CE}）。
+\end{proof}
+
+\begin{lemma}\label{lem:deform}
+十分高い共通のレベルで、$\Phi$ の領域は
+$|u|^2+|v|^2+\sum_{r=|x|,|y|}(r^2+r^{-2})$ の領域と Liouville 変形同値である。
+\end{lemma}
+\begin{proof}
+二つの函数の凸補間を取ると強多重劣調和で、一様に固有である。
+上の半径微分 $h$ を $h_s=(1-s)h+s(r-r^{-3})$ に置き換える。
+$r>1$ で正であり、$r\to0$ で一様に負の無限大に向かう。
+$uv\ne0$ では $F$ と同符号の変数は絶対値一以下であり、
+$F=1+x+y$ より残りも絶対値三以下である。$|h_s(r)|=1$ より零には近付けない。
+$u=v=0$ では二つの $h_s$ がともに零なら半径は共通のコンパクト区間にある。
+他の場合は実で、異符号なら大きい方の半径が一を超えるので小さい方は一以下、
+同符号なら両方一未満である。一方が零に近付けば他方は一に近付き、
+$|h_s(|x|)|=|h_s(|y|)|$ に反する。従って全臨界点は共通のコンパクト集合内にあり、
+その上の値を超える共通レベルで滑らかな Liouville 領域の族を得る。
+\end{proof}
+
+$N$ を下位領域の完備化とする。補題\ref{lem:deform}は外側の通常のアフィン模型との
+比較であり、下位領域の形を決定しない。$\Phi\le150$ では
+$\min(|x|,|y|)\le\exp(\sqrt{75}-10)$ で、例えば $y$ の小さい側では
+\[
+        X'=x/(1+y),\quad U'=u/(1+y),\quad V'=v,\qquad U'V'=1+X'
+\]
+という積座標がある。ただし積座標を取っても原始一形式は一般には積にならない。
+二つの側の同時の Liouville 変形、重なりの円周方向、次数とスピン構造の比較が、
+予想\ref{conj:mark}へ進むために必要である。
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
