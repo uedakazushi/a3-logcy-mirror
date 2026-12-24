@@ -83,3 +83,66 @@ assert normal.T*dual == eye(3)
 assert normal*Matrix([1, 3, 0]) == Matrix([1, 3, 0])
 assert Matrix([[-3, 1, 0]])*(normal-eye(3)) == zeros(1, 3)
 print("Dual shears and zero-winding normal cycle verified.")
+
+# The I_3 period. Work in delta=-1/s and use j(Q)=Q**(-1)+O(1).
+from sympy import diff, series, exp, pi, Rational
+t = symbols("t")
+b2,b4,b6 = 4,16*t,64*t*t
+b8 = (b2*b6-b4*b4)/4
+disc = -b2*b2*b8-8*b4**3-27*b6**2+9*b2*b4*b6
+assert (disc-4096*t**3*(1-27*t)).expand()==0
+j = (b2**2-24*b4)**3/disc
+assert series((1/j)/(t*exp(6*t))**3,t,0,2).removeO()==1+27*t
+print("Weierstrass discriminant and the corrected first Fourier coefficient verified.")
+
+# The shear for the normalized action and volume periods, both base maps.
+J1,J2,T,U1,U2,Z,Lam=symbols("J1 J2 T U1 U2 Z Lam",nonzero=True)
+D=Matrix([3,9])
+q=T/(-3*J1-9*J2)
+assert cancel(q.subs(T,T+3*J1+9*J2)-q+1)==0
+p_shift={Z:Z+Lam,U1:U1-3*(Z+Lam/2),U2:U2-9*(Z+Lam/2)}
+q2=-Z/Lam
+for coord in ((U1/Lam+3*q2**2/2)/(6*pi**2),(U2-3*U1)/(4*pi**2*Lam)):
+    assert cancel(coord.subs(p_shift,simultaneous=True)-coord)==0
+# The transverse action and its reciprocal-affine coefficient.
+l,y,A,B,c=symbols("l y A B c")
+g1=1/(A*l+B)
+h1=diff(g1,l)*y+c*g1**2
+assert cancel(diff(h1,y)-diff(g1,l))==0
+assert cancel(diff(h1,l)-diff(h1**2/g1,y))==0
+for coord,val in ((l,h1),(y,g1)):
+    assert cancel(diff(h1/g1,coord)+A*val)==0
+print("Affine deck translations and all transverse-action ODEs verified.")
+
+# General 3x3 Hessian in (l,a,y) and partial Legendre transform in y.
+Kll,Kaa,Kla,Kly,Kay,Kyy=symbols("Kll Kaa Kla Kly Kay Kyy")
+H=Matrix([[Kll,Kla,Kly],[Kla,Kaa,Kay],[Kly,Kay,Kyy]])
+VV=H[:2,:2]-H[:2,2]*H[2,:2]/Kyy
+Vrr=-1/Kyy
+assert cancel(-VV.trace()/Vrr-((Kll+Kaa)*Kyy-Kly**2-Kay**2))==0
+rho,s0,M,C,tau=symbols("rho s0 M C tau")
+wall=l**(-2)*(1-M*(rho/l**Rational(3,2)-s0)**2)
+wall_op=(diff(wall,l,2)+C*tau*diff(wall,rho,2))*l**4
+assert cancel(wall_op.subs(rho,s0*l**Rational(3,2))-(6-2*M*(9*s0**2/4+C*tau/l)))==0
+
+# The leading two affine developing maps and the common period metric.
+rH,rS,b=symbols("rH rS b")
+rad=Matrix([rH,rS])
+vol=rad/(2*pi)-D*Lam*b*b/2
+P0=rH/(2*pi)-3*Lam*(-b)**2/2
+assert (vol-Matrix([P0,3*P0+(rS-3*rH)/(2*pi)])).applyfunc(cancel).is_zero_matrix
+actions=Matrix([J1,J2,b*(3*J1+9*J2)])
+periods=vol.col_join(Matrix([Lam*b]))
+DJ=actions.jacobian([J1,J2,b])
+DC=periods.jacobian([rH,rS,b])
+assert (DJ.T*DC-Matrix.diag(1/(2*pi),1/(2*pi),Lam*(3*J1+9*J2))).applyfunc(cancel).is_zero_matrix
+print("Partial Legendre determinant, barrier and period metric cancellations verified.")
+
+# Euler (and total forward Hom) matrix of the strong collection on P^1_{3,3,3}.
+E=eye(8)
+E[0,1]=2
+for k in (2,4,6):
+    E[0,k]=E[1,k]=E[k,k+1]=1
+assert E.det()==1 and (E+E.T).rank()==6
+assert (E.inv()*E.T)**3==-eye(8)
+print("Directed Euler form, symmetrization rank and Coxeter order verified.")

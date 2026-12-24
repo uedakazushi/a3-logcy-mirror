@@ -40,7 +40,7 @@
 \title{Fermat 三次曲面の補集合と Hesse 族\\
 \large 巻数付きコホモロジー環と特殊 Lagrange トーラス}
 \author{}
-\date{2026年12月25日\quad v0.3}
+\date{2026年12月25日\quad v0.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -56,7 +56,9 @@ Hesse 族のパラメータを二変数の積に置き換えた商スタック�
 各方向での整アフィン構造の一致を与える二つの底写像を求める。
 これに対し、同じ写像による二方向の同時交換は、
 ミラーのファイバーと規格化体積を固定して計量を動かしても不可能である。
-圏論側では八対象に対する McKay 対応と旗の圏を使って、
+そこでミラーのトーラスを変形し、端上の Ricci 平坦計量を構成する。
+このとき同じ底写像で一方向の周期は厳密に一致し、逆方向の周期とその一階微分の差は
+無限遠で零に収束する。圏論側では八対象に対する McKay 対応と旗の圏を使って、
 圏同値を二つの幾何的同定に帰着する。全 wrapped HMS と大域 SYZ は未解決である。
 \end{abstract}
 
@@ -203,6 +205,15 @@ Hitchin \cite{faHitchin} の二組の周期を計算すると、各方向で
 体積を指定した Kähler 方程式と Lagrange 条件から一つの作用座標の形が
 決まることにある（命題\ref{prop:rigid}）。
 
+この障害を踏まえ、トーラスを角度に依存するグラフへ動かす
+（定理\ref{thm:moved}）。Collins--Li の実 Monge--Ampère 方程式の
+Legendre 双対を出発点に、Zharkov \cite[§4.1]{faZh} の部分 Legendre 変換の
+考え方を適用する。ここでは周期比を係数とする線形楕円方程式になり、
+端上の厳密な Ricci 平坦計量と特殊 Lagrange 束が得られる。
+同一の底写像で一方向を厳密に合わせると、逆方向の周期の差は減衰し、
+底の周期計量の相対誤差は、任意に固定した $0<\delta_1<1/3$ に対し
+対応する減衰評価のもとで $O(r_H^{-1+\delta_1})$ となる（系\ref{cor:periodmetric}）。
+
 最後の二節では圏同値に戻る。
 Keating \cite[§7.2]{faLT} の八つの消滅サイクルの有向代数に対し、
 Bridgeland--King--Reid \cite{faBKR} の変換を双対と直線束で調整して
@@ -218,8 +229,12 @@ Ganatra--Pardon--Shende \cite[Example 1.22]{GPS} の環帯の計算を使い、
 \input{sections/fermat-slag}
 \input{sections/fermat-end}
 \input{sections/fermat-affine}
+\input{sections/fermat-moved}
 \input{sections/fermat-arms}
 \input{sections/fermat-cup}
+\begingroup
+\small
 \bibliographystyle{alpha}
 \bibliography{references,fermat}
+\endgroup
 \end{document}
