@@ -1,4 +1,4 @@
-"""Arithmetic checks for fermat-pants.tex. Python 3 and SymPy only."""
+"""Arithmetic checks for a3-logcy-mirror.tex. Python 3 and SymPy only."""
 from itertools import combinations, product
 from sympy import Matrix, ZZ, eye, zeros, kronecker_product as tensor, symbols, cancel
 from sympy.matrices.normalforms import hermite_normal_form as hnf, smith_normal_decomp

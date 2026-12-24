@@ -37,420 +37,204 @@
 \DeclareMathOperator{\HH}{HH}
 \DeclareMathOperator{\HW}{HW}
 \DeclareMathOperator{\id}{id}
-\title{座標軸の除去と Weinstein ハンドルの余芯\\
-\large 三次元の局所 SYZ 模型における制限関手}
+\title{Fermat 三次曲面の補集合と Hesse 族\\
+\large 巻数付きコホモロジー環と特殊 Lagrange トーラス}
 \author{}
-\date{2026年12月22日\quad v0.3}
+\date{2026年12月25日\quad v0.4}
 \begin{document}
 \maketitle
 \begin{abstract}
-$x_1x_2x_3\ne1$ で定まるアフィン三次元多様体から座標軸を一本除いても、
-正則函数環は変わらない。この開制限を、鏡 $uv=1+x+y$ から指数三の
-ハンドルを一つ除く制限関手として実現する。三通りの余芯を同じ完全
-シンプレクティック多様体に置き、相異なる二本の間の wrapped Floer 群が
-次数一と二で各一次元であることを示す。局所系の作用と原点での最小自由分解を
-組み合わせると、三本の余芯は一つの同値の下でそれぞれの軸の構造層に対応する。
-さらに制限後の構造層に現れる三重 Massey 積を計算し、シンプレクティック
-コホモロジーを全次数で決定する。その結果、ハンドル除去後の領域は、
-正の単純正規交叉コンパクト化で体積形式が高々単純極を持つような
-滑らかなアフィン多様体としては実現できない。
+アフィン三次曲面 $1+x_1^3+x_2^3+x_3^3=0$ の補集合を、
+三次元のパンツの被覆に三つの座標面を戻して得られる空間として調べる。
+Hesse 族のパラメータを二変数の積に置き換えた商スタックを
+ミラー候補とし、シンプレクティックコホモロジーと Hochschild コホモロジーが
+巻数を保つ次数環として同型になることを示す。次数二と三の捩れと
+その間の積が、底の直線とその上の一点を復元する。
+さらに Collins--Li 計量のもとで、境界の楕円曲線の各原始方向に対し
+特殊 Lagrange 三次元トーラスの束を無限遠の扇形領域に構成する。
+その双対トーラス束を、商スタックの端の半平坦計量に対する特殊 Lagrange 束として実現する。
+各方向での整アフィン構造の一致を与える二つの底写像を求める。
+これに対し、同じ写像による二方向の同時交換は、
+ミラーのファイバーと規格化体積を固定して計量を動かしても不可能である。
+そこでミラーのトーラスを変形し、端上の Ricci 平坦計量を構成する。
+このとき同じ底写像で一方向の周期は厳密に一致し、逆方向の周期とその一階微分の差は
+無限遠で零に収束する。圏論側では八対象に対する McKay 対応と旗の圏を使って、
+圏同値を二つの幾何的同定に帰着する。全 wrapped HMS と大域 SYZ は未解決である。
 \end{abstract}
 
-\section{Introduction}
-複素数体上で
+\section{はじめに}
+\label{sec:intro}
+$F=1+x_1^3+x_2^3+x_3^3$ と置き、
 \[
- t=x_1x_2x_3-1,\quad R=\C[x_1,x_2,x_3,t^{-1}],\quad X=\Spec R,\quad
- M=\{uv=1+x+y\}\subset\C^2\times(\C^*)^2
+ X=\A^3\setminus V(F)=\mathbb P^3\setminus(H\cup S),\qquad
+ \Omega=\frac{dx_1\wedge dx_2\wedge dx_3}{F}
 \]
-と置く。$L_i\subset X$ を第 $i$ 座標軸、$j_i:V_i=X\setminus L_i\hookrightarrow X$
-を開埋め込みとする。$X$ の正規性から $\Gamma(V_i,\OO)=R$ である。
-一方、完全複体の制限 $j_i^*$ は $\OO_{L_i}$ を消し、残る二本の軸の
-構造層を消さない。既知のミラー対称性
-$\W^\pi(M)\simeq\Perf(X)$ に対して、この三通りの操作をどう区別できるだろうか。
-とりわけ、一つのハンドルで各制限を実現できるか、その余芯は軸上の
-どの複体に対応するかを問う。
+を考える。$H$ は無限遠平面、$S$ は $V(F)$ の射影閉包である。
+滑らかな二成分は楕円曲線 $E$ で横断する。境界の深さは二なので、
+次数零のシンプレクティックコホモロジーのスペクトルは二次元である。
+三次元のミラーを得るために、その上にどの曲線を置けばよいか。
+本稿では $X$ をシンプレクティック側に置いてこの問題を考える。
 
-\subsection{主結果}
-$\W^\pi$ は停止条件を置かない $\C$ 係数、整数次数付き、背景類零の
-wrapped Fukaya 圏の三角化の冪等完備化を表す。圏、関手、自然同値は
-dg または $A_\infty$ の増強を保って考える。$M$ の次数には留数形式
-$\Omega$ を用いる。これは $u\ne0$ で符号を除き
-$d\log x\wedge d\log y\wedge d\log u$ である。
-まず
-\[
- \Phi_L=|u|^2+|v|^2+(L+\log|x|)^2+(L+\log|y|)^2,\qquad
- N^0=\{\Phi_{10}\le150\}
-\]
-とし、$M$ を $\Phi_{10}$ の十分高い劣位集合の完備化、$N$ を $N^0$ の完備化として扱う。
-$N^0$ の外にある唯一の臨界点の余芯は
-\[
- C=\{v=-\bar u,\ y=\bar x,\ \operatorname{Re}x=-(1+|u|^2)/2\}
-\]
-である。三本を同時に記述するため $(q_1,q_2,q_3)=(x,y,1)$ とし、
-$(i,j,k)$ を $(3,1,2)$ の巡回置換とする。共通の完備化
-$M_\Theta$ を第\ref{sec:object}節の平滑最大値により定め、その上で
-\begin{equation}\label{eq:axes}
- C_i=\{q_k/q_i=\overline{q_j/q_i},\quad v=-(q_i/|q_i|)\bar u\}
-\end{equation}
-とする。特に $C_3$ は上の $C$ と同じ方程式を持つ。
+\subsection{被覆と整数次数}
+$P_3=\{1+U_1+U_2+U_3+T=0\}\subset(\C^*)^4$ を三次元のパンツと呼ぶ。
+$X^\circ=X\cap(\C^*)^3$ は $U_i=x_i^3,\ T=-F$ によって
+$P_3$ の被覆変換群 $G=\mu_3^3$ の連結な有限エタール被覆になる。
+$U_i=0$ を許した空間への延長は各座標面で分岐指数三を持つ。
+Sheridan \cite{fmSher} はパンツのはめ込み球面と被覆での自己準同型を調べた。
+Lekili--Polishchuk \cite[Theorem 5.3.3, (5.10)]{fmLP} は
+パンツから誘導された整数次数で、
+$\W^\pi(X^\circ)$ を
+$\C[b_1,b_2,b_3,b_4]/(b_1b_2b_3b_4)$ 上の
+双対群同変な有界有限生成導来圏に同定する。作用は四つのメリディアンから
+$G$ への写像の双対である。非常アフィンな超曲面の一般論については
+Gammage--Shende \cite{GS} も参照されたい。
+本稿の圏は複素数体上で増強を備え、$\W^\pi$ は停止条件を追加しない
+wrapped 深谷圏の三角化・冪等完備化を表す。
 
-\begin{theorem}[三つの余芯と開制限]\label{thm:main}
-次数付き完全シンプレクティック同型 $f_i:M\to M_\Theta$ で
-$C$ を $C_i$ に移すものがある。各 $C_i$ の二乗位相は一定値一であり、
-その持ち上げを零に取る。このとき次が成り立つ。
-\begin{enumerate}
-\item $i\ne j$ なら $\HW^d(C_i,C_j)$ は $d=1,2$ で各一次元、他では零である。
-\item 一つの同値 $\mathcal F:\W^\pi(M_\Theta)\simeq\Perf(X)$ の下で
-$\mathcal F(C_i)\simeq\OO_{L_i}$ が三本同時に成り立つ。
-$x,y$ の巻数に値 $\alpha,\beta\in\C^*$ を与える局所系の中心作用を
-$(x_1,x_2,x_3)$ の順に書くと、ある共通の $\varepsilon=\pm1$ に対し
-重みは $\alpha^\varepsilon,\beta^\varepsilon,(\alpha\beta)^{-\varepsilon}$ である。
-\item $\mathrm{res}_i$ を $f_i^{-1}$ の誘導する同値に
-Ganatra--Pardon--Shende の制限 \cite[式 (11.5)]{GPS} を続けた関手とする。
-同値 $\mathcal F_i$ を選んで次の図式をホモトピー可換にできる。
+\begin{proposition}\label{prop:grading}
+$P_3$ 上のどの整数次数構造の引き戻しも $X$ に延長しない。
+\end{proposition}
+\begin{proof}
+次数構造を標準束の二乗の滑らかな自明化のホモトピー類として表す。
+$P_3$ で $\nu=dU_1\wedge dU_2\wedge dU_3/(U_1U_2U_3 T)$ とすると
+$\pi^*\nu=-27\Omega/(x_1x_2x_3)$ である。
+$\nu^2$ に任意の非消滅函数を掛けても、
+座標面の一般点を回る正のメリディアン上での引き戻しの
+$\Omega^2$ に対する巻数は $-2+3k$（$k\in\mathbb Z$）である。
+これは零にならず、横断円板に延長できない。
+\end{proof}
+
+\subsection{先行する階数二の模型と主結果}
+この対そのものに対する重要な先行研究がある。
+Doran--Kostiuk--You \cite[§6.1, pp.~25--27]{fmDKY} は
+$\mathbb P^3$ の三次曲面に沿う法錐への退化を扱い、
+$(\mathbb P^3,\mathbb P^2+S)$ の階数二の Landau--Ginzburg 模型として
 \[
- \begin{array}{ccc}
- \W^\pi(M_\Theta)&\xrightarrow{\ \mathrm{res}_i\ }&\W^\pi(N)\\
- \big\downarrow{\scriptstyle\mathcal F}&&\big\downarrow{\scriptstyle\mathcal F_i}\\
- \Perf(X)&\xrightarrow{\ j_i^*\ }&\Perf(V_i)
- \end{array}
+ (\C^*)^3\longrightarrow\A^2,\qquad
+ (X_0,X_1,X_2)\longmapsto
+ \left(X_0,\ X_1+X_2+\frac{q_{1,1}}{X_0X_1X_2}\right)
 \]
-\end{enumerate}
+をファイバー方向にコンパクト化することを提案し、その相対周期を計算した。
+以下では $q_{1,1}=1$ とし、滑らかな商スタックによるコンパクト化を指定する。
+対象はその全空間での完全複体であって、二成分の和の特異圏をとる操作は行わない。
+トーラス上の模型と周期級数は同論文に帰属する。
+ここで比較するのはコンパクト化後の巻数付き環と、両側の無限遠にあるトーラス束である。
+
+次の滑らかな三次元多様体と商スタックを考える。
+\begin{align*}
+ Y&=\{a^3+b^3+c^3+hzabc=0\}\subset
+     \mathbb P^2_{[a:b:c]}\times\A^2_{h,z},\\
+ Q&=\mu_3^3/\mu_{3,\mathrm{diag}},\qquad \mathcal Y=[Y/Q].
+\end{align*}
+$Q$ は射影座標に対角的に、$h$ に三つの指標の積の逆で作用し、$z$ を固定する。
+$R=\C[u,v]$ を $u=h^3,\ v=z$ で作用させる。
+この二変数の出所は五つのパンツの端にある。$T$ で割ったチャートでは
+三つの座標面と無限遠のメリディアンの像は
+$e_1,e_2,e_3,-(e_1+e_2+e_3)$、残る $T=0$ の像は零である。
+双対の作用で四変数を $a,b,c,h$ と見れば、五変数の積 $abchz$ に
+座標面の三乗 $a^3,b^3,c^3$ を加える式が自然に現れる。
+これは構成の動機であり、円板計数の結論ではない。
+
+\begin{conjecture}\label{conj:hms}
+$\Omega$ で次数を定めた $X$ に対し、$\W^\pi(X)\simeq\Perf(\mathcal Y)$
+という整数次数付き同値が存在する。
+\end{conjecture}
+
+\begin{theorem}\label{thm:ring}
+$SH^*(X;\C)$ と $\HH^*(\Perf(\mathcal Y))$ は巻数を保つ次数付き
+$R$-代数として同型である。左辺の $u,v$ は $H,S$ の一周に対応する
+第\ref{sec:sh}節の元であり、巻数は $-3,1$ である。右辺の巻数は
+$(h,z)\mapsto(r^{-1}h,rz)$ の引き戻しの重みである。
+各次数の加群は次の通りで、その他は零である。
+\[
+\begin{array}{c|ccccc}
+ j&0&1&2&3&4\\\hline
+ &R&R^3&R^4\oplus(R/uR)^6&R^3\oplus(R/uR)^6&R
+\end{array}
+\]
+積は命題\ref{prop:sh}と式 \eqref{eq:corner} で与えられ、
+捩れ部分への積から直線 $u=0$ と点 $u=v=0$ を復元できる。
 \end{theorem}
-外側の任意の同値から出発して、座標の置換と共通のシフトで対象を揃えられる。
-捻りに双対局所系を使えば $\varepsilon$ が反転する。
-外側の原始形式と $(f_i)_*\lambda$ の差はコンパクト台の完全形式である。
-従って比較には一つの完全シンプレクティック多様体を使うが、三つの部分領域が
-同じ Liouville ベクトル場に関する劣位集合であるとは仮定しない。
-内側の三つの同値は商から得る。独立に指定した同値との関係は
-命題\ref{prop:rigidity}と第\ref{sec:quotient}節で述べる。
 
-第二の主結果は、ハンドルを除いた側の幾何に関する。
-ここで正のコンパクト化とは、滑らかな射影コンパクト化の境界が単純正規交叉因子で、
-その台がある豊富な有効因子の台となるものをいう。
-\begin{theorem}[アフィン実現への障害]\label{thm:obstruction}
-滑らかな複素アフィン多様体 $Y$ が零点のない代数的体積形式 $\eta$ と
-正のコンパクト化 $(\bar Y,\sum D_\nu)$ を持ち、
-\[
-             \operatorname{div}_{\bar Y}(\eta)=-\sum a_\nu D_\nu,
-                       \qquad a_\nu\le1
-\]
-とする。このとき $N$ は $Y$ の標準的なアフィン Weinstein 構造の完備化と
-完全シンプレクティック同型にならない。次数を保つという条件は不要である。
-\end{theorem}
-とくに境界が反標準因子である場合を含む。この結論は、外側の $M$ が滑らかな
-アフィン超曲面であることと対照的である。極の条件を一切課さないアフィン実現の
-可否までは主張しない。
+Ganatra--Pomerleano \cite[Theorem 4.31, Corollary 5.20]{GP}
+はここで使うスペクトル系列と第一頁での退化を与える。
+Pomerleano \cite[Corollary 4.22]{Pom} は一般の対数 Calabi--Yau 対の
+次数零の随伴次数環を扱う。本例では $H^2(X)=0$ である一方、
+単独面の二次群は消えず、\cite[Theorem 5.17]{GP} の全射性は使えない。
+補題\ref{lem:split}では低い接触次数の積に巻数を適用して
+環全体の分裂を得る。もう一方では Hesse 束の節点での
+Kodaira--Spencer 写像を調べ、多重ベクトル場の積を底の全域で計算する。
+商スタックの一般論 \cite{fmNS} で局所の積から直ちに分かるのは
+随伴次数の情報なので、恒等成分と六つの固定曲線の寄与を分けて扱う。
+同型の構成には基底と切断の選択があり、BV 作用素や圏の同値までは含まない。
 
-\subsection{局所 SYZ 模型とその骨格}
-Abouzaid--Auroux--Katzarkov \cite[Theorem 1.7]{AAK} は超曲面に付随する
-円錐曲線束の SYZ 鏡を構成した。三次元のトーリックな場合、Gross--Matessi
-\cite[§7]{GM} は切断や有界領域から来る球面と層の対応を調べ、
-Chan--Pomerleano--Ueda \cite[Theorems 1.2, 1.6]{CPU} は切断の
-自己準同型と生成から wrapped HMS を示した。$1+x+y$ は既にその例である。
-Pomerleano \cite[Example 5.1]{Pom} も円錐曲線束と圏論的クレパント解消の
-関係を論じている。本稿では Abouzaid--Sylvan
-\cite[Theorem 1.2, 式 (2.2.1)]{AS} の $X_{1,2}$ と $X_{2,1}$ の同値を使う。
-同論文の点層に関する Theorem 1.4 と対照的に、ここで同定する対象は
-非固有な直線に台を持つ。
+\subsection{圏論と計量への二つの問い}
+Lekili--Ueda \cite[Conjecture 1.1]{fmLU} の可逆多項式のミラー予想と
+Gammage \cite[Theorem 1.8, Conjecture 4.21]{fmBH} の変形は、
+積に転置多項式を加える手がかりになる。後者の引用版の主張は二周期で
+一般には予想を仮定する。$X$ は $qF=1$ と書けるが、多項式 $qF$ は
+$\{q=F=0\}$ に沿って臨界的で、孤立特異点に対する定理の直接の範囲を外れる。
+一方、Jeffs \cite[Theorem 4]{fmJeffs} の滑らかな近傍ファイバーの構成に
+$qF$ を使えば十分小さい非零の $\varepsilon$ に対し $qF=\varepsilon$ から $p(qF-\varepsilon)$ への
+Landau--Ginzburg 模型が得られる。これはシンプレクティック側の別表示を与える。
+第\ref{sec:glue}節では Futaki--Ueda \cite[Theorems 1.1, 1.3, 1.4]{fmFU}
+の有向圏に現れる軌道体直線と、Keating \cite{fgKeating} の曲面を同じ
+押し出しの中に位置付ける。Gammage--Le \cite[Theorem 4.13]{GL} で
+代数側の押し出しは計算でき、シンプレクティック側には二関手の比較が残る。
 
-Gammage \cite[Theorem 1.6, §§3--4]{Gam} は局所 SYZ 模型の骨格を調べた。
-とくに中心のトーラスとその上の円を潰す部分は同論文の記述に現れる。
-Lemma 3.3 の前の Kähler 形式の摂動については訂正文 \cite{GamCorr} があり、
-そこで採用された函数の $(1,2)$ の場合が上の $\Phi_L$ である。
-本稿では元の方程式上で一つの臨界点を分離する数値を与え、
-下位領域の二つの付着写像と円板のパラメータを追跡する。
-さらに三通りの余芯を同時に完全 Lagrangian とする原始形式を構成する。
-Fang--Sun--Zhou \cite[Theorem 1.2, Remark 1.4, §6]{FSZ} による
-トーリック Fano 軌道体の標準束に関する骨格上のマイクロ局所層の計算とは、
-具体的な領域の包含と、その補にある余芯を扱う点で問いが異なる。
+第\ref{sec:slag}節では Collins--Li \cite{slCL} の計量で、
+$E$ の任意の原始方向から局所的な特殊 Lagrange トーラス束を得る
+（定理\ref{thm:sl-local}）。閉ファイバーの周期が張る格子の全周期格子内の
+指数は九である（命題\ref{prop:sl-periods}）。この計量に関する主張は
+予想\ref{conj:hms}に依存しない。パンツの被覆群が位相に及ぼす作用は
+大域化を制約する（系\ref{cor:sl-phase}）。
 
-\subsection{二射線模型と関手性}
-$i=3$ とする。$(\A^2_{x_1,x_2}\setminus\{0\})\times\Gm$（最後の座標は $t$）
-の二つの境界でそれぞれ $x_j=0,\ t=-1$ を吹き、境界の狭義変換を除く。
-$x_1\ne0$ では $(1+t)/x_2=x_1x_3$ を加え、$x_2\ne0$ でも同様なので
-内部は $V_3$ である。これは Gammage--Le
-\cite[Constructions 2.6, 2.12, 4.7, Theorem 4.12]{GL} の二射線の例である。
-格子の基底を $e_1,e_2,e_3$、非凍結ベクトルを $e_1,e_2$ として
-$\sigma(e_1,e_2)=0,\ \sigma(e_1,e_3)=\sigma(e_2,e_3)=1$
-とし、重みを一とすれば、二中心を切る指標はともに $t$ となる。
-同論文の式 (4.7) は開トーラスへの制限を扱う。ここで問題にする
-$V_3\hookrightarrow X$ はこのトーラスを含む二つの空間の間の射である。
-交換写像の二列が一致して階数は一なので、Hlavinka \cite[Theorem 1.5]{Hl}
-の really full rank の仮定も Hu--Shende \cite{HS} の full rank の仮定も
-この表示では満たされない。他の種による表示の有無はこの計算からは決まらない。
+第\ref{sec:end}節では各原始方向を固定し、この局所族を貼る。
+二つの法束の Chern 数 $3,9$ は、ミラー側で三角形への退化のモノドロミーを
+$s=uv^3$ で引き戻した二つの整数に一致する。これを用いて、
+両側の端の扇形領域に、滑らかな束として双対な特殊 Lagrange トーラス束を作る
+（定理\ref{thm:end}）。$X$ 側のファイバーはどの原始形式でも完全にならない
+（系\ref{cor:nonexact}）。
+滑らかな双対性と整アフィン構造の比較には差がある。
+Hitchin \cite{faHitchin} の二組の周期を計算すると、各方向で
+底の整アフィン構造を定数倍を除き一致させられるが、同一の底写像での交換は
+不可能である（定理\ref{thm:aff}）。特にこの三次元の例では、
+曲面における Collins--Jacob--Lin \cite[§5.2]{fmDual} のような同時交換を目指すなら、
+ミラーの計量だけを変える方針には限界がある。
+証明の鍵は、楕円曲線の周期比の第一 Fourier 係数が消えないため、
+体積を指定した Kähler 方程式と Lagrange 条件から一つの作用座標の形が
+決まることにある（命題\ref{prop:rigid}）。
 
-Abouzaid--Seidel \cite{AbSe} に始まる開弦の Viterbo 関手性に関し、
-Sylvan \cite[Example 1.4, Theorem 1.8]{Sy} は平面から原点を除く例で
-三点穿孔球面の二つの脚を考察し、別途、局所化の十分条件を与えた。
-本稿の直線は二つの法座標がともに消えると $t=-1$ となる場所であり、
-第三座標と法座標が $t$ の式で結び付いている。
-本稿で必要な商の定理は、内側と差が Weinstein である場合の
-\cite[§11.1, Proposition 11.2]{GPS} である。
+この障害を踏まえ、トーラスを角度に依存するグラフへ動かす
+（定理\ref{thm:moved}）。Collins--Li の実 Monge--Ampère 方程式の
+Legendre 双対を出発点に、Zharkov \cite[§4.1]{faZh} の部分 Legendre 変換の
+考え方を適用する。ここでは周期比を係数とする線形楕円方程式になり、
+端上の厳密な Ricci 平坦計量と特殊 Lagrange 束が得られる。
+同一の底写像で一方向を厳密に合わせると、逆方向の周期の差は減衰し、
+底の周期計量の相対誤差は、任意に固定した $0<\delta_1<1/3$ に対し
+対応する減衰評価のもとで $O(r_H^{-1+\delta_1})$ となる（系\ref{cor:periodmetric}）。
 
-開制限との比較には Gammage--Shende \cite[§4.6, Corollaries 5.8--5.9]{GS}
-の大体積極限での結果があり、トーリック因子の順像については
-Hanlon--Hicks \cite[Theorem B, §5]{HHtor} が対応する関手を与えた。
-曲面については Hacking--Keating \cite[Theorem 1.1]{HK} の
-極大境界を持つ log Calabi--Yau 曲面の HMS と、Pascaleff
-\cite[Theorems 1.1--1.2]{Pas} の Zariski 降下による研究がある。
-Gao--Varolgunes \cite[Conjecture 5.1, Theorem 5.3]{GV} は
-$A_\infty$ 加群による降下を定式化し、特定の被覆で検証している。
-本例では商を先に求め、二つの主開集合による被覆をその後で用いる。
+最後の二節では圏同値に戻る。
+Keating \cite[§7.2]{faLT} の八つの消滅サイクルの有向代数に対し、
+Bridgeland--King--Reid \cite{faBKR} の変換を双対と直線束で調整して
+八つの層を同時に比較する。二文献間の標識には非零積に由来する注意が要る。
+さらに Christ \cite[Theorem 6.1]{fcChrist} の旗による記述と
+Ganatra--Pardon--Shende \cite[Example 1.22]{GPS} の環帯の計算を使い、
+幾何的分解とファイバー上の対象の同定を仮定したとき、
+二関手を同じファイバーの同値のもとで比較する。
 
-Hu--Shende \cite[Theorem 4.1]{Ice} は開集合からの情報と
-$SH^0$ 上の各 $SH^j$ の有限性から、Viterbo 関手を環の局所化として認識する。
-本例では同定理の (H1), (H2) を満たす選択がある一方、(H3) は次数一で破れる
-（命題\ref{cor:finite}、系\ref{cor:criterion}）。この違いは構造層の自己準同型にも現れる。
-軸の方程式を $a=b=0$ とすると、制限後には
-$\langle a,[1/(ab)],b\rangle=1+(a,b)$ という三重積がある。
-
-アフィン実現への障害として McLean \cite[Theorem 1.1]{McL} は
-シンプレクティックホモロジーの成長率に上界を与えた。
-本稿では Ganatra--Pomerleano \cite{GP}、Pomerleano \cite[Theorem 1.1]{Pom}、
-Hu--Shende \cite[Lemma 4.4]{Ice} の有限性を用いる。
-指定した次数での非有限性だけからは、別の体積形式を持つ多様体を排除できない。
-この点を解決するのが、全代数の冪零イデアル $J$ に対して
-$J/J^2$ に残る局所コホモロジーを利用する補題\ref{lem:ungraded}である。
-
-\subsection{証明の構成}
-第\ref{sec:kernel}節で局所化と軸の入射関係を代数的に記述する。
-第\ref{sec:level}、\ref{sec:handles}節では上側の余芯と下側のトーラスを取り出す。
-第\ref{sec:restriction}節ではこのトーラスによって局所系の作用の忠実性を示す。
-第\ref{sec:object}節の要点は、異なる余芯の端を避け続ける正の巻きを作り、
-交点二つから得る上界を原点での自由分解の階数の下界と突き合わせることである。
-これが軸の冪零肥厚や原点だけに台を持つ複体を排除する。
-第\ref{sec:quotient}節で商を取り、関手を同定する。この証明は内側の HMS を前提にしない。
-最後に対角の Koszul 分解を用いて $SH^*(N)$ を計算し、定理\ref{thm:obstruction}を証明する。
-
-\section{台と局所化の認識}\label{sec:kernel}
-滑らかな有限型の準アフィン多様体 $W$ について
-\[
- B=\HH^0(\Perf(W))=\Gamma(W,\OO_W)
-\]
-とする。実際、導来森田理論で恒等関手の核は対角層で、
-次数零の自己準同型は正則函数である
-（\cite[Theorem 8.9, Corollary 8.12 とその直後]{Toen}。
-完全複体から余極限を保つ関手への延長を用いる）。
-以下では $B$ が有限生成の場合だけ使う。
-
-\begin{lemma}\label{lem:detect}
-$\Spec B$ の閉点 $b$ が $W$ の像に入ることと、
-$0\ne E\in\Perf(W)$ で $\mathfrak m_b\cdot\id_E=0$ となるものがあることは同値である。
-\end{lemma}
-\begin{proof}
-像に入るなら点層を取る。逆に $E$ のあるコホモロジー層の台の閉点 $w$ を取れば、
-$\mathfrak m_b$ の各元はその茎に零として作用する。$w$ で可逆な元は
-そのように作用できないので $w$ の像は $b$ である。
-\end{proof}
-
-\begin{proposition}\label{prop:support}
-$\Perf(X)$ の有限個の対象 $C_1,\ldots,C_m$ が生成する厚部分圏を $\mathcal K$ とする。
-商の冪等完備化が $\Perf(V_i)$ に $\C$ 線形森田同値なら、
-$X$ のある自己同型により $\mathcal K$ は
-$\Perf_{L_i}(X)=\thick(\OO_{L_i})$ に移る。
-従って両端の同値を選び直せば、商関手は $j_i^*$ となる。
-\end{proposition}
-\begin{proof}
-$Z=\bigcup\Supp C_j$ は閉集合である。$\OO_X$ が生成するので任意の厚部分圏は
-テンソルイデアルであり、\cite[Theorem 3.15]{Th} から $\mathcal K=\Perf_Z(X)$。
-$W=X\setminus Z$ とすると、完全複体の局所化により
-\[
-              (\Perf(X)/\mathcal K)^\pi\simeq\Perf(W).
-\]
-この場合の局所化を確認する。$Z=V(g_1,\ldots,g_r)$ を有限個の函数で切る
-（ここで生成函数の個数は対象の個数と独立である）。
-準連接導来圏の制限は開埋め込みの導来直像を充満忠実な右随伴に持つ。
-核は $g_j$ の Koszul 複体が局所化部分圏として生成する。
-実際、台が $Z$ にある複体に各 $g_j$ の反転のファイバー
-$\operatorname{fib}(R\to R[1/g_j])$ を順にテンソルしても変わらない。
-これらの積は各冪の Koszul 複体のシフトの余極限であり、各冪は
-錐の反復で得られる。$R$ が全体を生成するので核の主張が従う。
-コンパクト対象に戻り冪等完備化すると上式を得る
-（安定圏の商と Ind 完備化について \cite[§5.1]{BGT}）。
-ここで $W$ は有限個の主開集合で覆われ、制限と導来直像は直和を保つ。
-
-$R$ は階乗環である。もし $Z$ が素因子を含めば、その方程式が $W$ の新たな単元になり、
-$t$ と独立になる。これは $\HH^0$ の同型と
-$\Gamma(V_i,\OO)^*/\C^*=\langle t\rangle$（$t$ の生成する無限巡回群）
-に反する。よって余次元二以上であり、正規性から $\Gamma(W,\OO)=R$。
-両側の $\HH^0$ の同型は $X$ の自己同型を与える。補題\ref{lem:detect}を用いると
-これが二つの開部分を同定する。閉点集合で比較してよいのは有限型だからである。
-再び \cite[Theorem 3.15]{Th} を使うと厚生成の主張も従う。
-\end{proof}
-
-\begin{corollary}\label{cor:handle}
-内側と差が Weinstein の包含について、外側の圏が $\Perf(X)$、内側の圏が
-$\Perf(V_i)$ に同値で外側の臨界ハンドルが一つなら、その余芯 $C$ は
-自己同型による調整後に台が $L_i$ である。さらに $\HW^0(C,C)$ が可換被約で
-非自明な冪等元を持たなければ $C$ は $\OO_{L_i}$ のシフトに対応する。
-\end{corollary}
-\begin{proof}
-台は \cite[Proposition 11.2]{GPS} と命題\ref{prop:support}から従う。
-像を $E$、$L_i$ の定義イデアルを $(a,b)$ とする。
-有限生成 $R$ 加群 $\End^0(E)$ は $L_i$ に台を持つので $a,b$ の作用は冪零であり、
-被約性から零になる。二つの錐を順に取ると
-$E\otimes_R^{\mathbf L}R/(a,b)$ は $E$ を直和因子に持つ。
-$\C[x_i]$ は遺伝環なので、このテンソル積は $R$ 上でも
-有限生成 $\C[x_i]$ 加群のシフトの有限直和に分解する。
-その次数零の自己準同型環で異なるシフトの間の成分は、
-正次数の Ext から来る狭義三角の冪零イデアルをなす。
-$E$ への射影は対角部の冪等元と共役である。実際、冪零イデアルを法として
-等しい冪等元 $e,f$ に対し $ef+(1-e)(1-f)$ が可逆で両者を絡める。
-従って $E$ も同じ種類の直和である。直既約性と台の条件より
-単項イデアル整域上の階数一自由加群のシフトしか残らない。
-\end{proof}
-この判定は、一つの余芯の自己準同型が分かる場合に有効である。本稿では後に、
-相異なる余芯の間の射から対象を決める方法も与える。
-
-\subsection{三本の軸の間の積と開集合の導来大域切断}\label{sec:products}
-この項では $E_i=\OO_{L_i}$ とする。二つの法座標を $a,b$ と書く。
-Koszul 分解から
-\[
- \Ext^*_X(E_i,E_i)=\C[x_i]\otimes\bigwedge\nolimits^*\C^2,\qquad
- \dim_\C\Ext^k_X(E_i,E_j)=
- \begin{cases}1&k=1,2,\\0&\text{その他}\end{cases}\quad(i\ne j).
-\]
-後者では一つの変数が $L_j$ 上で座標、もう一つが零となる。
-相異なる $i,j,k$ に対し、二つの次数一の射の積
-$\Ext^1(E_j,E_k)\otimes\Ext^1(E_i,E_j)\to\Ext^2(E_i,E_k)$ は非零である。
-実際、$L_i$ の Koszul 分解の生成元を $e_j,e_k$、$d(e_j)=x_j$ 等とすると、
-$L_j$ の分解への次数一の射は
-$e_j\mapsto1,\ e_k\mapsto0,\ e_j\wedge e_k\mapsto e_k$ と取れる。
-これは $d\phi+\phi d=0$ を満たし、次の射との合成は最高外積を $1$ に送る。
-一方、$i$ に戻る次数一の射との積は零である。
-
-原点を除いたアフィン空間の導来大域切断については
-Faonte--Hennion--Kapranov \cite[§1.1]{FHK} も参照されたい。
-ここでは $V_i=D(a)\cup D(b)$ の計算は
-\[
- H^0(V_i,\OO)=R,\qquad H^1(V_i,\OO)=R_{ab}/(R_a+R_b)
-\]
-を与える。後者は $1/(ab)$ の類を含み、その台は $L_i$ である。
-従って制限した構造層の自己準同型を次数零だけ調べても局所化は検出できない。
-
-\begin{proposition}[制限像の三重積]\label{prop:massey}
-$A=\operatorname{RHom}_{V_i}(\OO,\OO)$ は形式的でない。
-$\xi=[1/(ab)]\in H^1(A)$ とすれば、以下の符号規約で
-\[
-            \langle a,\xi,b\rangle=1+(a,b)\ \subset\ R=H^0(A).
-\]
-\end{proposition}
-\begin{proof}
-二開集合に関する正規化した Čech 複体
-$A^0=R_a\oplus R_b,\ A^1=R_{ab},\ d(f,g)=g-f$
-に Alexander--Whitney 積を入れる。各交わりはアフィンなので
-これは構造層の導来大域切断の結合的モデルである。
-次数零は左からは第一成分、右からは第二成分で次数一に作用する。
-$z=1/(ab)$ とし、$h=(0,1/b)$、$k=(-1/a,0)$ と置くと
-$dh=az,\ dk=zb$ である。$hb-ak=(1,1)$ は閉じており、
-$h,k$ の選択の不定性はちょうど $bR+aR$ である。
-これは真のイデアルなので積は零を含まない。微分零のコホモロジー代数では
-定義された三重積は零を含むため、形式性に反する。
-\end{proof}
-これは制限した切断の wrapped Floer 複体について、次数と二項積の比較に
-加えて要求される検査である。余芯自身の自己準同型と混同してはならない。
-
-\section{一つの臨界ハンドルの切出し}\label{sec:level}
-$L\ge10$ とし、$\ell(r)=L+\log r,\ \epsilon=e^{-L}$ と置く。$M$ 上で
-\[
- \Phi_L=|u|^2+|v|^2+\ell(|x|)^2+\ell(|y|)^2
-\]
-と置く。対数座標での Levi 形式から強多重劣調和であり、固有である。
-以下、$\Phi=\Phi_L$ と略記し、$c_L=3L^2/2$、$N_L^0=\{\Phi\le c_L\}$ と書く。
-周囲の複素構造を $J$ とし、$\lambda=-\frac12 d\Phi\circ J$、
-$\iota_Z d\lambda=\lambda$ の規約を用いる。$N$ は $N_{10}^0$ の完備化とする。
-
-\begin{proposition}\label{prop:level}
-$\Phi\ge c_L$ にある臨界点は $u=v=0,\ x=y=-1/2$ のみで、指数は三である。
-従って $N_L^0$ の内部だけで十分小さい Morse 摂動を施すと、
-その外から任意の十分高い正則レベルまでの差は一つの臨界ハンドルを持つ
-Weinstein コボルディズムとなる。
-\end{proposition}
-\begin{proof}
-$h(r)=\ell(r)/r,\ F=1+x+y$ とする。$uv\ne0$ では
-$(u,v)\mapsto(e^s u,e^{-s}v)$ の変分から $|u|=|v|$ である。
-従って $2|F|+\ell(|x|)^2+\ell(|y|)^2$ の臨界点を調べればよい。
-$x,y$ の偏角の変分により両方とも $F$ と平行で、$F-x-y=1$ から全て実である。
-半径方向に微分すると $|h(r)|=1$、$F$ と同符号の変数は $r<\epsilon$ である。
-よって $F<0$ は不可能で、$0<F\le1+2\epsilon$、負の変数も絶対値が
-$1+2\epsilon$ 以下である。$\left|\ell(r)\right|=r<2$ より $\Phi<11$。
-$uv=0$ で一方だけが非零なら上の実拡大で臨界点にならない。
-
-$u=v=0$ では $x+y=-1$ で、
-\[
-                 \ell(|x|)/x=\ell(|y|)/y .
-\]
-両辺が零なら $|x|=|y|=\epsilon$ で不可能であり、従って $x,y$ は実である。
-両方が負で $a=\min(|x|,|y|)<1/2$ なら $h(a)=h(1-a)$。
-$h$ は $e\epsilon$ まで増加しその後減少する。
-$h(2\epsilon)>h(1/2)$ なので $a<2\epsilon$ である。
-異符号なら正の方の絶対値 $a$ は $\epsilon$ 未満である。
-どちらも他方の絶対値は $b=1\pm a$ で、$|\ell(a)|=a h(b)<1$、
-$\ell(b)<L+1$ だから $\Phi<1+(L+1)^2<c_L$ である。
-
-残った点の値は $2c^2>c_L$、$c=L-\log 2$ である。
-$x=-1/2+w,\ y=-1/2-w+uv$ と書くと二次部は
-\[
- |u|^2+|v|^2-4c\,\operatorname{Re}(uv)
- +8\bigl((1-c)(\operatorname{Re}w)^2+c(\operatorname{Im}w)^2\bigr).
-\]
-$u,v$ で二つ、$w$ で一つの負方向を持つ。下位の臨界集合は内部のコンパクト集合に
-含まれ、強多重劣調和性を保った摂動で Morse にできる。
-Stein の Morse 函数に付随する Weinstein 構造を用いれば結論を得る
-（\cite{CE}）。
-\end{proof}
-
-\begin{lemma}\label{lem:deform}
-十分高い共通のレベルで、$\Phi$ の領域は
-$|u|^2+|v|^2+\sum_{r=|x|,|y|}(r^2+r^{-2})$ の領域と Liouville 変形同値である。
-\end{lemma}
-\begin{proof}
-二つの函数の凸補間を取ると強多重劣調和で、一様に固有である。
-上の半径微分 $h$ を $h_s=(1-s)h+s(r-r^{-3})$ に置き換える。
-$r>1$ で正であり、$r\to0$ で一様に負の無限大に向かう。
-$uv\ne0$ では $F$ と同符号の変数は絶対値一以下であり、
-$F=1+x+y$ より残りも絶対値三以下である。$|h_s(r)|=1$ より零には近付けない。
-$u=v=0$ では二つの $h_s$ がともに零なら半径は共通のコンパクト区間にある。
-他の場合は実で、異符号なら大きい方の半径が一を超えるので小さい方は一以下、
-同符号なら両方一未満である。一方が零に近付けば他方は一に近付き、
-$|h_s(|x|)|=|h_s(|y|)|$ に反する。従って全臨界点は共通のコンパクト集合内にあり、
-その上の値を超える共通レベルで滑らかな Liouville 領域の族を得る。
-\end{proof}
-
-
-有限の $L$ 区間上で $\Phi_L$ は一様に固有である。従って命題\ref{prop:level}により
-$N_L^0$ は滑らかな Liouville 領域の族で、完備化の型は一定である。
-ここで用いる変形不変性は、襟を付けた後の Gray 安定性と Moser 法による
-完全シンプレクティック同型である（\cite[第6講]{Seidel}）。
-内部の Morse 摂動も境界を固定して十分小さく取る。
-
-\begin{proposition}[外側の余芯]\label{prop:real}
-上の指数三のハンドルの余芯は、上端で切る前の表示で
-\[
- C=\{v=-\bar u,\quad x=-(1+|u|^2)/2+i s,\quad y=\bar x,\quad s\in\mathbb R\}
- \simeq\mathbb R^3
-\]
-である。特に $\lambda|_C=0$ で、$x,y$ を交換する対称性で保たれる。
-\end{proposition}
-\begin{proof}
-反正則対合 $(u,v,x,y)\mapsto(-\bar v,-\bar u,\bar y,\bar x)$ は
-$\Phi$ を保ち $\lambda$ の符号を反転する。従って固定部分 $C$ は Lagrangian で
-$Z$ はそれに接する。$C$ 上の函数は
-\[
-  2|u|^2+2\ell\left(\sqrt{(1+|u|^2)^2/4+s^2}\right)^2
-\]
-で、$|u|^2,s^2$ それぞれについて狭義増加し、その偏微分は正である。
-よって原点は非退化な極小点で、負の流で全点がそこに収束する。
-不安定多様体の次元は三であるから局所的に一致し、流で延長すればよい。
-この部分は全て下位領域の外にある。
-\end{proof}
-
-\input{sections/handles}
-\input{sections/restriction}
-\input{sections/cocores}
-\input{sections/quotient}
-
+\input{sections/fermat-sh}
+\input{sections/fermat-hh}
+\input{sections/fermat-glue}
+\input{sections/fermat-slag}
+\input{sections/fermat-end}
+\input{sections/fermat-affine}
+\input{sections/fermat-moved}
+\input{sections/fermat-arms}
+\input{sections/fermat-cup}
+\begingroup
+\small
 \bibliographystyle{alpha}
-\bibliography{references}
+\bibliography{references,fermat}
+\endgroup
 \end{document}

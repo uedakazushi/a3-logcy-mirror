@@ -1,12 +1,12 @@
 # アフィン三空間の log Calabi–Yau 開部分の HMS
 
-2026-12-25 / v0.7　主稿 v0.3・Fermat 稿 v0.4
+2026-12-25 / v0.8　Fermat 主稿 v0.4・座標軸の独立稿 v0.3
 
 [研究方針](00_research_plan.md) → [主原稿](papers/a3-logcy-mirror.tex) → [研究ノート・文献比較](01_research_notes.md) · [作業指示](AGENTS.md)
 
-## Fermat 三次曲面の補集合と Hesse 族
+## 最優先課題　Fermat 三次曲面の補集合と Hesse 族
 
-[独立稿](papers/fermat-pants.tex)では (4) の $X=\{1+x_1^3+x_2^3+x_3^3\ne0\}$ を **A 側**に置く。被覆上の次数の障害から、$a^3+b^3+c^3+hzabc=0$ の商スタックを検討する。以下は草稿の証明案で、全 wrapped HMS は予想1.2である。
+[Fermat 主稿](papers/a3-logcy-mirror.tex)では (4) の $X=\{1+x_1^3+x_2^3+x_3^3\ne0\}$ を **A 側**に置く。被覆上の次数の障害から、$a^3+b^3+c^3+hzabc=0$ の商スタックを検討する。以下は草稿の証明案で、全 wrapped HMS は予想1.2である。
 
 - 定理1.3は巻数付きの環同型。[$SH$ の分裂と面の制限](papers/sections/fermat-sh.tex)、[節点での変形と $HH$ の積](papers/sections/fermat-hh.tex)から、六つの捩れ成分とその積まで同定する。
 - [命題4.1–4.2、4.4](papers/sections/fermat-glue.tex)は Gammage–Le による代数側の押し出し、Keating の曲面との比較、[Doran–Kostiuk–You §6.1](https://arxiv.org/abs/2112.12891) の階数二の模型の商スタックによるコンパクト化。
@@ -16,11 +16,11 @@
 - **[定理7.5・系7.6](papers/sections/fermat-moved.tex)** はミラーの角トーラスを変形して端上に Ricci 平坦計量と特殊 Lagrange 束を構成する。同一の底写像で一方向の周期は厳密に一致し、逆の差は一階微分まで減衰する。底の周期計量の相対誤差は指定した Collins–Li 減衰評価のもとで $O(r_H^{-1+\delta})$（$0<\delta<1/3$）。扇形を越える延長と完全な同時交換は未解決。
 - [第8節](papers/sections/fermat-arms.tex)で八対象の McKay 対応と充満強例外列を計算。[第9節](papers/sections/fermat-cup.tex)で旗の圏を用いた cup の条件付き比較と、積セクターの零切断関手を扱う。停止条件付きの幾何的分解、消滅サイクルの支持の確認が残る。
 
-## 座標軸の除去と Weinstein ハンドルの余芯
+## 独立論文　[座標軸の除去と Weinstein ハンドルの余芯](papers/coordinate-axes.tex)
 
 $x_1x_2x_3\ne1$ から座標軸を一本除いても正則函数環は変わらない。鏡 $uv=1+x+y$（$xy\ne0$）で指数3のハンドルを一つ除くと、どの軸を除いたかが余芯から分かる。さらに除去後の領域は、体積形式が正の単純正規交叉コンパクト化で高々単純極を持つ滑らかなアフィン多様体としては実現できない。
 
-| 主稿 | 証明を収録した内容 |
+| 座標軸の独立稿 | 証明を収録した内容 |
 |---|---|
 | 定理1.1、§2 | 三つの余芯と三軸の構造層の同時対応。制限の図式、Massey 積、三軸の Yoneda 積 |
 | §3、[定理4.1、系4.3](papers/sections/handles.tex) | 数値レベルでの切出し、下位領域の二射線模型と巻数が全射のトーラス |
@@ -28,7 +28,7 @@ $x_1x_2x_3\ne1$ から座標軸を一本除いても正則函数環は変わら�
 | [定理6.1、命題6.3、補題6.4](papers/sections/cocores.tex) | 正の巻き、二交点の次数と最小自由分解。相対シフトは全て零 |
 | 定理1.2、[§7](papers/sections/quotient.tex) | 下位の HMS の導出、全次数の SH の加群表示。Hu–Shende の有限性仮定の必要性と次数の選択に依存しないアフィン実現への障害 |
 
-外側の HMS、GPS の商定理などに依存する。三包含では原始形式をコンパクト台の完全形式だけ変更し、標的の同値は各商から選ぶ。独立に固定した両端の同値の単元倍とシフト、および極の条件を外したアフィン実現は未決定。先取権を断定しない。開トーラスのない D 型は[方針](00_research_plan.md)と[ノート §3](01_research_notes.md)の研究計画である。
+外側の HMS、GPS の商定理などに依存する。三包含では原始形式をコンパクト台の完全形式だけ変更し、標的の同値は各商から選ぶ。独立に固定した両端の同値の単元倍とシフト、および極の条件を外したアフィン実現は未決定。先取権を断定しない。開トーラスのない D 型は[方針](00_research_plan.md)と[ノート §4](01_research_notes.md)の研究計画である。
 
 ## 再現
 
@@ -36,7 +36,7 @@ $x_1x_2x_3\ne1$ から座標軸を一本除いても正則函数環は変わら�
 
 ```sh
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/a3-logcy-mirror.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/fermat-pants.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/coordinate-axes.tex"
 python -B checks/coordinates.py
 python -B checks/fermat.py
 ```
@@ -45,4 +45,4 @@ VS Code では repo 直下を開き LaTeX Workshop の既定レシピを用い�
 
 Fermat 稿 v0.4 は33頁、引用32件、相互参照、SyncTeX を確認した。新しい検算は SymPy 1.14 の Smith 分解と外積代数で、整数不変格子、式 (3.4) の微分と基底、整数モノドロミー、第一 Fourier 係数、作用微分の方程式、部分 Legendre 変換・障壁・周期計量の主項、八対象の Euler 行列を確認する。Floer 理論や収束評価は計算の対象外である。
 
-主稿 v0.3 で22頁を組版し、引用36件、相互参照、SyncTeX を確認した。検算は三軸の Koszul 複体、上下の Hessian、Čech の定義系、座標の巡回・符号、整数重みと逆写像の番号付け、円板上の流、巻きの恒等式、二交点の横断性と接平面の回転、D 型の初例の遷移を対象とする。解析的評価・継続写像・圏同値は原稿中で数学的に論じた。計算機による Floer 理論の検証、形式証明、VS Code UI の操作は行っていない。
+座標軸の独立稿 v0.3 で22頁を組版し、引用36件、相互参照、SyncTeX を確認した。検算は三軸の Koszul 複体、上下の Hessian、Čech の定義系、座標の巡回・符号、整数重みと逆写像の番号付け、円板上の流、巻きの恒等式、二交点の横断性と接平面の回転、D 型の初例の遷移を対象とする。解析的評価・継続写像・圏同値は原稿中で数学的に論じた。計算機による Floer 理論の検証、形式証明、VS Code UI の操作は行っていない。
