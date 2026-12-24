@@ -40,7 +40,7 @@
 \title{Fermat 三次曲面の補集合と Hesse 族\\
 \large 巻数付きコホモロジー環と特殊 Lagrange トーラス}
 \author{}
-\date{2026年12月25日\quad v0.1}
+\date{2026年12月25日\quad v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,7 +51,8 @@ Hesse 族のパラメータを二変数の積に置き換えた商スタック�
 巻数を保つ次数環として同型になることを示す。次数二と三の捩れと
 その間の積が、底の直線とその上の一点を復元する。
 さらに Collins--Li 計量のもとで、境界の楕円曲線の各原始方向に対し
-特殊 Lagrange 三次元トーラスの局所族を構成し、周期格子を決定する。
+特殊 Lagrange 三次元トーラスの束を無限遠の扇形領域に構成する。
+その双対トーラス束を、商スタックの端の半平坦計量に対する特殊 Lagrange 束として実現する。
 圏同値と大域トーラスファイブレーションは未解決である。
 \end{abstract}
 
@@ -97,7 +98,22 @@ $\Omega^2$ に対する巻数は $-2+3k$（$k\in\mathbb Z$）である。
 これは零にならず、横断円板に延長できない。
 \end{proof}
 
-\subsection{候補と主結果}
+\subsection{先行する階数二の模型と主結果}
+この対そのものに対する重要な先行研究がある。
+Doran--Kostiuk--You \cite[§6.1, pp.~25--27]{fmDKY} は
+$\mathbb P^3$ の三次曲面に沿う法錐への退化を扱い、
+$(\mathbb P^3,\mathbb P^2+S)$ の階数二の Landau--Ginzburg 模型として
+\[
+ (\C^*)^3\longrightarrow\A^2,\qquad
+ (X_0,X_1,X_2)\longmapsto
+ \left(X_0,\ X_1+X_2+\frac{q_{1,1}}{X_0X_1X_2}\right)
+\]
+をファイバー方向にコンパクト化することを提案し、その相対周期を計算した。
+以下では $q_{1,1}=1$ とし、滑らかな商スタックによるコンパクト化を指定する。
+対象はその全空間での完全複体であって、二成分の和の特異圏をとる操作は行わない。
+トーラス上の模型と周期級数は同論文に帰属する。
+ここで比較するのはコンパクト化後の巻数付き環と、両側の無限遠にあるトーラス束である。
+
 次の滑らかな三次元多様体と商スタックを考える。
 \begin{align*}
  Y&=\{a^3+b^3+c^3+hzabc=0\}\subset
@@ -153,7 +169,7 @@ Gammage \cite[Theorem 1.8, Conjecture 4.21]{fmBH} の変形は、
 一般には予想を仮定する。$X$ は $qF=1$ と書けるが、多項式 $qF$ は
 $\{q=F=0\}$ に沿って臨界的で、孤立特異点に対する定理の直接の範囲を外れる。
 一方、Jeffs \cite[Theorem 4]{fmJeffs} の滑らかな近傍ファイバーの構成に
-$qF$ を使えば $qF=\varepsilon$ から $p(qF-\varepsilon)$ への
+$qF$ を使えば十分小さい非零の $\varepsilon$ に対し $qF=\varepsilon$ から $p(qF-\varepsilon)$ への
 Landau--Ginzburg 模型が得られる。これはシンプレクティック側の別表示を与える。
 第\ref{sec:glue}節では Futaki--Ueda \cite[Theorems 1.1, 1.3, 1.4]{fmFU}
 の有向圏に現れる軌道体直線と、Keating \cite{fgKeating} の曲面を同じ
@@ -167,10 +183,18 @@ $E$ の任意の原始方向から局所的な特殊 Lagrange トーラス束を
 予想\ref{conj:hms}に依存しない。パンツの被覆群が位相に及ぼす作用は
 大域化を制約する（系\ref{cor:sl-phase}）。
 
+第\ref{sec:end}節では各原始方向を固定し、この局所族を貼る。
+二つの法束の Chern 数 $3,9$ は、ミラー側で三角形への退化のモノドロミーを
+$s=uv^3$ で引き戻した二つの整数に一致する。これを用いて、
+両側の端の扇形領域に、滑らかな束として双対な特殊 Lagrange トーラス束を作る
+（定理\ref{thm:end}）。$X$ 側のファイバーはどの原始形式でも完全にならない
+（系\ref{cor:nonexact}）。底の整アフィン構造の比較と特異ファイバーを含む延長は残る。
+
 \input{sections/fermat-sh}
 \input{sections/fermat-hh}
 \input{sections/fermat-glue}
 \input{sections/fermat-slag}
+\input{sections/fermat-end}
 \bibliographystyle{alpha}
 \bibliography{references,fermat}
 \end{document}

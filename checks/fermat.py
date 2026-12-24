@@ -74,3 +74,12 @@ for j in range(5):
     assert boundaries.row_join(Matrix.hstack(*cols)).rank() == len(basis(j))-db.rank()
     assert len(cols) == len(basis(j))-db.rank()-boundaries.rank()
 print("Exterior change, boundaries and free bases of ranks 1,3,4,3,1 verified.")
+
+# Columns are cycles. Compare the Chern shear and the I_3 pullback.
+normal = Matrix([[1, 0, 3], [0, 1, 9], [0, 0, 1]])
+dual = eye(3)
+dual[2, 0], dual[2, 1] = [-3*j for j in (1, 3)]
+assert normal.T*dual == eye(3)
+assert normal*Matrix([1, 3, 0]) == Matrix([1, 3, 0])
+assert Matrix([[-3, 1, 0]])*(normal-eye(3)) == zeros(1, 3)
+print("Dual shears and zero-winding normal cycle verified.")

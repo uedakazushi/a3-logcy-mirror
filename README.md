@@ -1,6 +1,6 @@
 # アフィン三空間の log Calabi–Yau 開部分の HMS
 
-2026-12-25 / v0.4　主稿 v0.3・Fermat 稿 v0.1
+2026-12-25 / v0.5　主稿 v0.3・Fermat 稿 v0.2
 
 [研究方針](00_research_plan.md) → [主原稿](papers/a3-logcy-mirror.tex) → [研究ノート・文献比較](01_research_notes.md) · [作業指示](AGENTS.md)
 
@@ -9,8 +9,9 @@
 [独立稿](papers/fermat-pants.tex)では (4) の $X=\{1+x_1^3+x_2^3+x_3^3\ne0\}$ を **A 側**に置く。被覆上の次数の障害から、$a^3+b^3+c^3+hzabc=0$ の商スタックを検討する。以下は草稿の証明案で、全 wrapped HMS は予想1.2である。
 
 - 定理1.3は巻数付きの環同型。[$SH$ の分裂と面の制限](papers/sections/fermat-sh.tex)、[節点での変形と $HH$ の積](papers/sections/fermat-hh.tex)から、六つの捩れ成分とその積まで同定する。
-- [命題4.1–4.2](papers/sections/fermat-glue.tex)は Gammage–Le による代数側の押し出し、Keating の曲面との比較。cup 関手の対応は未解決。
-- [定理5.1・命題5.2・系5.3](papers/sections/fermat-slag.tex)は Collins–Li 計量での局所特殊 Lagrange トーラス束、周期格子の指数九と被覆変換の制約。大域 SYZ と完全 Lagrange 性は主張しない。
+- [命題4.1–4.2、4.4](papers/sections/fermat-glue.tex)は Gammage–Le による代数側の押し出し、Keating の曲面との比較、[Doran–Kostiuk–You §6.1](https://arxiv.org/abs/2112.12891) の階数二の模型の商スタックによるコンパクト化。cup 関手の対応は未解決。
+- [定理5.1・命題5.2・系5.3](papers/sections/fermat-slag.tex)は Collins–Li 計量での局所特殊 Lagrange トーラス束、周期格子の指数九と被覆変換の制約。
+- [定理6.1・系6.2](papers/sections/fermat-end.tex)は平衡領域のトーラス束と半平坦なミラーの端との滑らかな双対性。モノドロミーの係数は両側とも 3, 9 となる。元のファイバーはどの原始形式に対しても非完全。整アフィン構造の交換や大域 SYZ は未証明。
 
 ## 座標軸の除去と Weinstein ハンドルの余芯
 
@@ -39,6 +40,6 @@ python -B checks/fermat.py
 
 VS Code では repo 直下を開き LaTeX Workshop の既定レシピを用いる。PDF と SyncTeX は build/ に出力し、Git では追跡しない。正本は main。外部の計算入力は不要。
 
-Fermat 稿 v0.1 は16頁、引用22件、相互参照、SyncTeX を確認した。新しい検算は SymPy 1.14 の Smith 分解と外積代数で、整数不変格子、式 (3.4) の微分と基底を確認する。Floer 理論や収束評価は計算の対象外である。
+Fermat 稿 v0.2 は20頁、引用24件、相互参照、SyncTeX を確認した。新しい検算は SymPy 1.14 の Smith 分解と外積代数で、整数不変格子、式 (3.4) の微分と基底、二つの整数モノドロミーと巻数零のサイクルを確認する。Floer 理論や収束評価は計算の対象外である。
 
 主稿 v0.3 で22頁を組版し、引用36件、相互参照、SyncTeX を確認した。検算は三軸の Koszul 複体、上下の Hessian、Čech の定義系、座標の巡回・符号、整数重みと逆写像の番号付け、円板上の流、巻きの恒等式、二交点の横断性と接平面の回転、D 型の初例の遷移を対象とする。解析的評価・継続写像・圏同値は原稿中で数学的に論じた。計算機による Floer 理論の検証、形式証明、VS Code UI の操作は行っていない。
