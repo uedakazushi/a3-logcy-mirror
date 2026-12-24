@@ -40,7 +40,7 @@
 \title{Fermat 三次曲面の補集合と Hesse 族\\
 \large 巻数付きコホモロジー環と特殊 Lagrange トーラス}
 \author{}
-\date{2026年12月25日\quad v0.4}
+\date{2026年12月25日\quad v0.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,8 +58,11 @@ Hesse 族のパラメータを二変数の積に置き換えた商スタック�
 ミラーのファイバーと規格化体積を固定して計量を動かしても不可能である。
 そこでミラーのトーラスを変形し、端上の Ricci 平坦計量を構成する。
 このとき同じ底写像で一方向の周期は厳密に一致し、逆方向の周期とその一階微分の差は
-無限遠で零に収束する。圏論側では八対象に対する McKay 対応と旗の圏を使って、
-圏同値を二つの幾何的同定に帰着する。全 wrapped HMS と大域 SYZ は未解決である。
+$O(e^{-c\sqrt{r_H}})$ になる。周期比の第一 Fourier 成分により、
+ミラーの角度平均の方程式には最適指数 $4\pi$ の誤差が生じる。
+圏論側では、穿孔された底のハンドル表示と旗の圏を使い、
+三項の射の次数から消滅球面の巡回順を決定する。全 wrapped HMS については
+幾何的な関手と対象の同定を明示した条件付きの結果を与える。大域 SYZ は扱わない。
 \end{abstract}
 
 \section{はじめに}
@@ -180,7 +183,7 @@ Landau--Ginzburg 模型が得られる。これはシンプレクティック側
 第\ref{sec:glue}節では Futaki--Ueda \cite[Theorems 1.1, 1.3, 1.4]{fmFU}
 の有向圏に現れる軌道体直線と、Keating \cite{fgKeating} の曲面を同じ
 押し出しの中に位置付ける。Gammage--Le \cite[Theorem 4.13]{GL} で
-代数側の押し出しは計算でき、シンプレクティック側には二関手の比較が残る。
+代数側の押し出しは計算でき、シンプレクティック側では二関手を比較する必要がある。
 
 第\ref{sec:slag}節では Collins--Li \cite{slCL} の計量で、
 $E$ の任意の原始方向から局所的な特殊 Lagrange トーラス束を得る
@@ -214,14 +217,38 @@ Legendre 双対を出発点に、Zharkov \cite[§4.1]{faZh} の部分 Legendre �
 底の周期計量の相対誤差は、任意に固定した $0<\delta_1<1/3$ に対し
 対応する減衰評価のもとで $O(r_H^{-1+\delta_1})$ となる（系\ref{cor:periodmetric}）。
 
-最後の二節では圏同値に戻る。
+さらに定理\ref{thm:exp-dual}では Collins--Li の補正を断面上で平均し、
+平均以外の成分に一様な Poincaré 不等式を使う。ミラーの境界値を自由にして
+重み付き双対評価で方程式を解き直すと、底の計量と逆方向の周期の誤差は
+$O(e^{-c\sqrt{r_H}})$ まで改善する。この精度でも平均が満たす方程式には
+消せない項が残る。定理\ref{thm:forced-mean}では第一余弦成分を消去して
+その大きさの指数を決定する。命題\ref{prop:canonical-test}では
+整アフィン変換の自由を除き、厳密な交換を二つの恒等式に帰着する。
+系\ref{cor:family}は指数漸近だけではその交換が保証されないことを示す。
+定理\ref{thm:necessary-variance}ではさらに、平均方程式の誤差が
+厳密な交換のもとで $X$ 側の Legendre 変換の Hessian の振動を
+二次式で検出することを示す。
+
+最後の四節では圏同値に戻る。
 Keating \cite[§7.2]{faLT} の八つの消滅サイクルの有向代数に対し、
 Bridgeland--King--Reid \cite{faBKR} の変換を双対と直線束で調整して
 八つの層を同時に比較する。二文献間の標識には非零積に由来する注意が要る。
 さらに Christ \cite[Theorem 6.1]{fcChrist} の旗による記述と
 Ganatra--Pardon--Shende \cite[Example 1.22]{GPS} の環帯の計算を使い、
-幾何的分解とファイバー上の対象の同定を仮定したとき、
 二関手を同じファイバーの同値のもとで比較する。
+Giroux--Pardon \cite[§6.2]{fsGP} の変形を正則値を穿孔した底で行い、
+八つのハンドルを付けた後で底を切ると、環帯との積と Lefschetz セクターの
+貼合せが得られる（命題\ref{prop:annulus}）。
+これにより全 wrapped HMS の十分条件を、順序付き八球面が一つの同値で
+充満例外列の像に移ることに絞る（系\ref{cor:fs-mark}）。
+命題\ref{prop:fm-paths}は補助束の明示した路に対しこの種の同定を与える。
+ここで \cite[命題2.2]{fgKeating} は八球面が適切な順で原特異点の
+distinguished basis になることを与える。順序そのものは、軌道体直線の
+例外列の三項に関する次数の制約（補題\ref{lem:three-degree}）から回収できる。
+異なる Morse 化は Hurwitz 移動に帰着し、停止円板の計算が
+時計回りの順を指定する。これらを用いた定理\ref{thm:closed-bridge}は
+幾何的な入力を明示した条件付きの主張で、特に一臨界点の関手を
+どの標識で使うかを注意\ref{rem:one-critical}に記す。
 
 \input{sections/fermat-sh}
 \input{sections/fermat-hh}
@@ -230,8 +257,12 @@ Ganatra--Pardon--Shende \cite[Example 1.22]{GPS} の環帯の計算を使い、
 \input{sections/fermat-end}
 \input{sections/fermat-affine}
 \input{sections/fermat-moved}
+\input{sections/fermat-precision}
 \input{sections/fermat-arms}
+\input{sections/fermat-paths}
 \input{sections/fermat-cup}
+\input{sections/fermat-sector}
+\input{sections/fermat-order}
 \begingroup
 \small
 \bibliographystyle{alpha}

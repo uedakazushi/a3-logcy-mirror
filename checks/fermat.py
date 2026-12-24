@@ -146,3 +146,31 @@ for k in (2,4,6):
 assert E.det()==1 and (E+E.T).rank()==6
 assert (E.inv()*E.T)**3==-eye(8)
 print("Directed Euler form, symmetrization rank and Coxeter order verified.")
+
+# Section 7. Conjugation, resonant forcing and the averaged determinant.
+from sympy import Function, sqrt, simplify
+s, ell, r, c0, k = symbols("s ell r c0 k", positive=True)
+V = Function("V")
+sv = 2*sqrt(3*c0)*ell**Rational(3, 2)/3
+assert simplify(diff(sv, ell)**2/(3*c0*ell)-1) == 0
+assert simplify(diff(sv, ell, 2)/(3*c0*ell)-1/(3*sv)) == 0
+psi = s**(-Rational(1, 6))*V(s)
+assert simplify(s**Rational(1, 6)*(diff(psi, s, 2)+diff(psi, s)/(3*s))
+                -diff(V(s), s, 2)-5*V(s)/(36*s**2)) == 0
+
+def radial_pde(f):
+    return diff(f, ell, 2)+3*c0*ell*diff(f, r, 2)
+
+amp = V(ell, r)
+v = exp(-k*ell)*amp
+assert simplify(exp(k*ell)*(radial_pde(v)-k**2*v)
+                -radial_pde(amp)+2*k*diff(amp, ell)) == 0
+a11, a12, a22, b11, b12, b22, wt = symbols("a11 a12 a22 b11 b12 b22 wt")
+S = Matrix([[a11, a12], [a12, a22]])
+Q = Matrix([[b11, b12], [b12, b22]])
+mean = wt*S+(1-wt)*Q
+assert (wt*S.det()+(1-wt)*Q.det()-mean.det()
+        -wt*(S-mean).det()-(1-wt)*(Q-mean).det()).expand() == 0
+assert cancel((Kll-Kly**2/Kyy-3*C*l/Kyy)*Kyy -
+              (Kll*Kyy-Kly**2-3*C*l)) == 0
+print("Weighted conjugation, resonant mode and determinant identities verified.")
