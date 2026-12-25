@@ -3,8 +3,8 @@
 
 ここでは三つの対象の間の次数から順序を復元する。
 これにより、二つの論文の同名の球面が幾何的に同じであることを使わずに済む。
-さらに停止円板で旗の順を確認する。以下は定理候補の証明であり、
-特に補助束の同値と単一ハンドルの挿入に使う同定の範囲を末尾に記す。
+第\ref{sec:single}節の挿入と第\ref{sec:marked}節の同時の対象対応を合わせ、
+二つの押し出しの図式を比較する。
 
 \subsection{三つの次数}
 
@@ -120,120 +120,45 @@ $M$ は単連結であり次数構造はホモトピーを除き一意である�
 次数の持ち上げの違いは個別のシフトであり、主張が従う。
 \end{proof}
 
-\subsection{停止円板での時計回りの順序}
-
-\begin{lemma}\label{lem:diskorder}
-外部の停止点 $e$ と、そこから時計回りに並ぶ $1,\ldots,n$ を持つ円板を取る。
-対応する linking arc を $D_e,D_1,\ldots,D_n$ とする。
-この円板と $M$ との積の圏を Ind 化すると $\mathcal D=\operatorname{Ind}\W^\pi(M)$
-内の旗 $0=B_0\to\cdots\to B_n$ の圏になる。弧との外積の右随伴は、
-シフトを除き、$D_e$ では $B_n$、$D_i$ では
-$\operatorname{cofib}(B_{n-i}\to B_{n+1-i})$ を取る。
-\end{lemma}
-\begin{proof}
-$P_j$ を連続する停止点 $e,1,\ldots,n-j$ を囲む弧とする
-（$1\le j\le n$）。特に $P_n=D_e,\ P_1=D_n$ である。
-$j\ge2$ とし、$P_{j-1}$ の $i=n+1-j$ 側の端を正の Reeb 方向に動かす。
-境界でこの向きは反時計回りである。$i$ のみを越えて得られる弧は
-$P_j$ だから、\cite[定理1.10]{GPS}より
-\[
- P_j\longrightarrow P_{j-1}\longrightarrow D_i\longrightarrow P_j[1]
-\]
-を得る。ここでは第三項のシフトを略した。
-
-$P_n,\ldots,P_1$ は直線箙 $n\to n-1\to\cdots\to1$ の道代数を与える。
-全弧で一端が $e$ と $n$ の間の区間にあり、
-他端は相異なる区間にある。交わらない扇に取ると、共通区間での
-正の向きの順は $P_n,\ldots,P_1$ である。始域の弧を正に包み、
-終域の弧を固定して計算すれば $P_j$ から $P_h$ には $j\ge h$ のとき
-一交点、それ以外では零となる。実際、各端を次の停止点の手前まで
-動かしてから弧を弦にすれば、両弦の端が交互になるかどうかで決まる。
-同一区間内でさらに動かす継続は同型である。
-同じ判定で $h\ge j$ のとき $\operatorname{RHom}(P_h,D_i)=0$ である。
-$h=j$ では共通の端を持つ区間で $D_i$ の端が先にあり、
-$h>j$ では共通区間がない。従って上記の三角に $\operatorname{RHom}(P_h,-)$
-を適用すると隣接射との合成が同型になり、長い道の積も消えない。
-隣接射に次数零を選べば高次積は消える。
-全ての linking arc が三角で得られ、これらは停止解除と
-$\W(\C)=0$ から生成する \cite[定理1.20、例1.30]{GPS}。
-
-積では Künneth の充満忠実性と積の余芯による生成
-\cite[定理1.5、1.13、§9.1]{GPS} を使える。
-従って右加群は $B_j=\operatorname{RHom}(P_j,-)$ を成分とする旗である。
-ここで右辺は $P_j$ との外積の右随伴を意味する。
-上の三角から $D_i$ の成分は $\operatorname{fib}(B_{j-1}\to B_j)$、
-すなわち指定した商のシフトである。$j=1$ も $P_1=D_n$ から従う。
-\end{proof}
-
-\begin{proposition}\label{prop:star}
-第\ref{sec:punctured-stein}節の Lefschetz セクターで、
-外部の襟を切れ目として付着区間を時計回りに読んだ球面を $V_1,\ldots,V_8$ とする。
-各一臨界点セクターの圏を $\Perf(\C)$ としたとき、
-その襟の挿入の右随伴が $\C$ を $V_i$ のシフトに送るとする。
-このとき全体の Ind 圏は $\operatorname{Fil}_{\mathcal D}(V)$ であり、
-外部の襟の挿入は終点評価の左随伴に同定できる。
-\end{proposition}
-\begin{proof}
-付着区間を互いに素な細い円板で一つずつ切り出す。
-第\ref{sec:punctured-stein}節の積の襟の議論または
-\cite[例1.30--1.31]{GPS} により、中央の九点停止円板との積と
-八個の一臨界点セクターの押し出しになる。中心の積の自明化は全ての
-付着区間で共通なので、辺ごとのファイバーの自己同値は入らない。
-外部の襟は中心の $e$ の位置に残り、その挿入は中心の圏を経由する。
-
-Morita 押し出しを Ind 化すると余極限を保つ関手による余極限になる。
-実際、任意の余完備な現在可能安定圏へのそのような関手は、
-コンパクト対象上の完全関手への制限によって分類される。
-右随伴に移って極限を取ると、中央から各辺への関手は
-補題\ref{lem:diskorder}の右随伴、各枝からは $U_i\mapsto V_i\otimes U_i$
-のシフトとなる。後者の右随伴への移行で得た関手は、挿入がコンパクト対象を
-保つので余極限も保つ。これで第\ref{sec:cup}節の引き戻しが得られる。
-外部挿入の右随伴は中心への射影と $B_n$ の合成だから、結論を得る。
-\end{proof}
-
 \subsection{全 wrapped 圏についての帰結}
 
-\begin{theorem}[同定に使う入力を明示した形]\label{thm:closed-bridge}
-命題\ref{prop:annulus}の標識付き分解および
-命題\ref{prop:fm-paths}の同時の対象対応のもとで、
-一臨界点の各枝に命題\ref{prop:star}の挿入の同定があれば
+\begin{theorem}[Fermat 補集合の全 wrapped HMS、証明案]\label{thm:closed-bridge}
+体積形式 $\Omega$ で次数を定めると、複素数体上の増強付き同値
 \[
  \W^\pi\bigl(\A^3\setminus V(1+x_1^3+x_2^3+x_3^3)\bigr)
        \simeq\Perf(\mathcal Y)
 \]
-となる。順序付き基底を同一視する追加の仮定は要らない。
+が存在する。
 \end{theorem}
 \begin{proof}
 命題\ref{prop:annulus}の偏角増加順の列を逆から読むと、
-補題\ref{lem:diskorder}で得た時計回りの順になる。
+補題\ref{lem:diskorder}の時計回りの順になる。
 これは \cite[§3.1、脚注2]{HK} の区別とも合う。
-命題\ref{prop:all-orders}を適用して一つのファイバー同値を選ぶ。
-命題\ref{prop:star}の旗の終点評価は命題\ref{prop:cup}により $i_*$ になる。
-従ってその左随伴は $Li^*$ で、これはコンパクト対象を保つ。
-もう一方の挿入には同じファイバー同値を用い、
-補題\ref{lem:fc-puncture}で $k_*$ を得る。
-命題\ref{prop:fg-glue}により二つの押し出しが同値となる。
+命題\ref{prop:fm-paths}を用いた命題\ref{prop:all-orders}で
+ファイバー同値 $\Psi:\W^\pi(M)\to\Perf(\mathcal T)$ を選ぶ。
+三本の腕の第一球面の Euler 行列から命題\ref{prop:single}が適用できる。
+命題\ref{prop:star}で外部挿入の右随伴は $\Phi_e^{-1}e$ である。
+ここで $e$ は旗の終点評価である。
+命題\ref{prop:cup}により、旗の各段に $\Psi$ を施すと終点評価は $i_*$ になる。
+従って\emph{共通の襟}で同値を $\Psi\Phi_e$ と選べば、
+挿入の右随伴が $i_*$、挿入が $Li^*$ となる。
+ここではすべての同値をまず Ind 化して使い、左随伴の一意性を用いた。
+$Li^*$ はコンパクト対象を保つ。
+環帯側には同じ $\Psi\Phi_e$ を外積の第一因子で用い、
+補題\ref{lem:collar-choice}と補題\ref{lem:fc-puncture}で $k_*$ を得る。
+二つの脚の比較は同じ源からの関手の同値なので図式の同値となる。
+命題\ref{prop:fg-glue}より冪等完備な圏での押し出しが一致する。
 \end{proof}
 
-\begin{remark}[一臨界点の入力と検証範囲]\label{rem:one-critical}
-ここで必要な文献からの入力は次のように絞れる。
-\cite[定理6.1、構成6.3、式 (19)]{fcChrist} を一臨界点の枝に適用すると、
-その記述では $D(\C)$ からファイバーへの評価は $\C$ を消滅球面 $V_i$ に送り、
-cup はその右随伴 $\operatorname{RHom}(V_i,-)$ である。
-必要な弱左 Calabi--Yau 構造は第\ref{sec:cup}節末の議論で得られる。
-球面は固有な台を持ち、曲面での双対性により
-$\operatorname{RHom}(V_i,B)^\vee\simeq\operatorname{RHom}(B,V_i[2])$
-がコンパクトな $B$ について自然に成り立つ。
-従ってこの記述から命題\ref{prop:star}に必要な右随伴が得られる。
-ここでは一臨界点の cup が、同じファイバーの標識のもとでこの記述に従う
-ことを入力とした。全体の cup に式 (19) を用いて選ぶ同値と、
-命題\ref{prop:star}で右随伴を追って得た同値を同じものとはしていない。
-
-この帰結の公表には特に、構成6.3で用いる一臨界点の球面の同定を、
-命題\ref{prop:annulus}のハンドルの襟の標識で検証する必要がある。
-一臨界点の圏が抽象的に $\Perf(\C)$ となることだけは
-\cite[例1.31]{GPS} にもあるが、それだけからこの同定は導けない。
-また命題\ref{prop:fm-paths}では
-\cite[§4.5]{HK} の局所化を、指定した thimble の錐を保つ増強付きの形で使った。
-これらの幾何的入力まで独立に照合した無条件の定理としては扱わない。
+\begin{remark}[証明案の適用範囲]\label{rem:one-critical}
+本証明で使う一臨界点の同定は命題\ref{prop:single}にある。
+Christ \cite[定理6.1、構成6.3、式 (19)]{fcChrist} の表示では
+球面 $V$ に対し cup は $\operatorname{RHom}(V,-)$ であり、
+曲面上の双対性を使うと右随伴は体を $V[2]$ に送る。
+本稿ではこの表示におけるファイバーの標識を前提としなかった。
+同様に補助束では \cite[§4.5]{HK} の局所化を指定した錐と同時に使う
+必要を除いた。公表前の照合で重要なのは、命題\ref{prop:annulus}での
+穿孔後の変形、命題\ref{prop:single}での手術前後の頁の標識と、
+補題\ref{lem:outward}での外向き余芯の追跡である。
+この同値が定理\ref{thm:ring}の特定の環同型を誘導するとは主張しない。
 \end{remark}

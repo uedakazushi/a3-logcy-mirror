@@ -174,3 +174,85 @@ assert (wt*S.det()+(1-wt)*Q.det()-mean.det()
 assert cancel((Kll-Kly**2/Kyy-3*C*l/Kyy)*Kyy -
               (Kll*Kyy-Kly**2-3*C*l)) == 0
 print("Weighted conjugation, resonant mode and determinant identities verified.")
+
+# Sections 11--13. Ordered as in Figure 10, from r1 to Wv.
+# Columns of boundary: rank and degrees on the three components of the triangle.
+# Columns of cycles: A, B, C_p1, C_p2, C_q1, C_q2, C_r1, C_r2, including shifts.
+arms = ((2, 7, 8), (1, 5, 6), (0, 3, 4))
+unit = eye(12)
+boundary = zeros(4, 12)
+for nu, arm in enumerate(arms):
+    for index in arm:
+        boundary[nu+1, index] = 1
+for d in range(3):
+    boundary[:, 9+d] = Matrix([1, d, d, d])
+upper = sum((unit[:, arm[0]] for arm in arms), zeros(12, 1))
+central = [unit[:, d+10]-unit[:, d+9]-upper for d in (0, 1)]
+side = [(-1)**(j+1)*(unit[:, arm[j]]-unit[:, arm[j+1]])
+        for arm in arms for j in (0, 1)]
+cycles = Matrix.hstack(*(central+side))
+section = unit[:, [9, 2, 1, 0]]
+assert boundary*cycles == zeros(4, 8) and boundary*section == eye(4)
+assert abs(cycles.row_join(section).det()) == 1
+assert [sum(map(abs, col)) for col in central+side] == [5, 5]+[2]*6
+# Euler(Y) for i < j is Euler(D) on the restrictions.
+alternating = zeros(4)
+for i in (1, 2, 3):
+    alternating[0, i], alternating[i, 0] = 1, -1
+skew = boundary.T*alternating*boundary
+ambient = eye(12)
+for i, j in combinations(range(12), 2):
+    ambient[i, j] = skew[i, j]
+assert cycles.T*ambient*cycles == E+E.T
+# Restriction kills the rank and the three multidegrees. On this kernel
+# the Euler form is the dot product on the arms minus the degree product.
+degrees = Matrix([[0]*9+[0, 1, 2]])*cycles
+assert cycles[:9, :].T*cycles[:9, :]-degrees.T*degrees == E+E.T
+print("Eight sphere classes: primitive kernel, Euler form and marked supports verified.")
+
+# Independent exhaustive test of the possible classes with multiplicities <= 1.
+# Split the search by the last three entries (sum zero) and the common arm sum.
+from collections import Counter
+triples = list(product((-1, 0, 1), repeat=3))
+supports = {}
+for terminal in triples:
+    if sum(terminal):
+        continue
+    degree = terminal[1]+2*terminal[2]
+    row_choices = [x for x in triples if sum(x) == -degree]
+    for rows in product(row_choices, repeat=3):
+        vec = [0]*9 + list(terminal)
+        for arm, row in zip(arms, rows):
+            for i, x in zip(arm, row):
+                vec[i] = x
+        support = tuple(i for i, x in enumerate(vec) if x)
+        if not support or vec[support[0]] < 0:
+            continue
+        col = Matrix(vec)
+        assert boundary*col == zeros(4, 1)
+        if (col.T*ambient*col)[0] != 2:
+            continue
+        assert support not in supports
+        supports[support] = tuple(vec)
+assert Counter(map(len, supports)) == {2: 9, 5: 54, 8: 27}
+for col in central+side:
+    key = tuple(i for i, x in enumerate(col) if x)
+    assert Matrix(supports[key]) == col[key[0]]*col
+print("Numerical candidates up to sign (supports of size 2, 5, 8): 9, 54, 27.")
+
+# Section 12. Specializations for three blown-up coordinate lines.
+x, y, z, lam = symbols("x y z lam")
+for power in (1, 2):
+    # Match the coefficients of pure monomials on the common vertices.
+    vertex = Matrix([[1, -1, 0], [1, 0, -1], [0, 1, -lam**power]])
+    assert (vertex.det()/(lam**power-1)).cancel() in (1, -1)
+quad = Matrix([[1, -1, 1], [-1, 1, 1], [1, 1, 1]])
+assert quad.det() == -4
+xyz = Matrix([x, y, z])
+poly = (xyz.T*quad*xyz)[0]
+for var, square in ((x, (y+z)**2), (y, (x+z)**2), (z, (x-y)**2)):
+    assert (poly.subs(var, 0)-square).expand() == 0
+assert [sum(1 for key in supports if len(key) == 2 or
+            (len(key) == 5 and s == 1) or (len(key) == 8 and s*s == 1))
+        for s in (1, -1, 2)] == [90, 36, 9]
+print("Line and tangent conic tests: candidate counts 90, 36, 9 verified.")

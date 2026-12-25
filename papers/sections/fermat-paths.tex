@@ -57,8 +57,11 @@ $\ell$ と $\rho$ を頂上の手前でつなぐと $W$ になり、
 $i_*\colon\Perf(\mathcal C)\to\Perf(\mathcal T)$ と同定できる。
 \end{proposition}
 
-\begin{proof}
-まず $\Xi$ の有向圏で計算し、最後に局所化する。
+証明は第\ref{sec:marked}節で与える。ここでは先に、有向圏の変異で
+なぜこの二つの中央の層が現れるかを見る。
+
+\smallskip
+\noindent\textbf{有向圏での錐の計算。}
 左変異は $L_D B=\operatorname{Cone}(R\operatorname{Hom}(D,B)\otimes D\to B)$
 とする。Hurwitz 移動との向きは \cite[§3、補題3.5の前後]{HK} に従う。
 隣接する二つの thimble が同じ消滅円を持つとき、円の Floer 単位に対応する
@@ -86,9 +89,9 @@ $X_1,X_2,X_3$ と書くと、異なる腕同士の直交性により、新しい
 である。最後の三つの消滅円は最初の一つに三本のメリディアンの
 Dehn twist を各々零回、一回、二回施したものである。
 
-この移動後の列に Hacking--Keating
+移動後の列は Hacking--Keating
 \cite[定義3.16、例3.17、定理4.7、系4.8、§4.5、系4.10]{HK}
-の同値を適用する。実際、命題\ref{prop:fg-pencil}の平面の三基点は
+の模型と比較できる。実際、命題\ref{prop:fg-pencil}の平面の三基点は
 座標三角形の各辺の座標 $-1$ の点であり、その後も各辺の狭義変換上を吹く。
 これは同論文の指定する複素構造である。
 $Y_{3,3,3}$ 上で、直線の引き戻しを $H_0$、各腕の第 $j$ 例外因子の
@@ -98,9 +101,9 @@ $Y_{3,3,3}$ 上で、直線の引き戻しを $H_0$、各腕の第 $j$ 例外因
  (D_{\nu3},D_{\nu2},D_{\nu1}),\qquad
  (\OO,\OO(H_0),\OO(2H_0))
 \]
-と取れる。例外因子の順は \cite[式 (5.3)]{fpHKS} による。
-異なる腕の相対順は直交性により自由である。局所化はこの対応を
-$U=Y_{3,3,3}\setminus D$ への制限に移す。
+と取ることを考える。例外因子の順は \cite[式 (5.3)]{fpHKS} による。
+異なる腕の相対順は直交性により自由である。
+以下はこの対応で計算した場合の予測である。
 
 \smallskip
 \noindent\textbf{中央の二路。}
@@ -135,41 +138,9 @@ $R\operatorname{Hom}(D_{\nu1},\OO(dH_0))=\C[-1]$ で、
 \noindent\textbf{各腕の二路。}
 もとの路で取った二球面は $X_1\to X_2$ と $X_2\to X_3$ の
 低い次数の非零射の錐である。列 $(*)$ に移るときの錐を追跡する。
-例外対 $(P,Q)$ で $R\operatorname{Hom}(P,Q)=\C\oplus\C[-1]$ とし、
-次数零の生成元を $e$ とする。左変異の三角
-\[
- P\oplus P[-1]\longrightarrow Q\longrightarrow L_PQ
-     \longrightarrow P[1]\oplus P
-\]
-の最後の射を第二成分に射影すると、半直交性より
-$\operatorname{Hom}(L_PQ,P)$ の生成元を得る。その錐は
-$P\to P\oplus P[-1]\to Q$ の八面体公理から
-$\operatorname{Cone}(e)[1]$ である。よって第一の球面は
-$(*)$ の後二対象の錐である。第二の球面にはまず $(P,Q)=(X_2,X_3)$
-で同じ計算を行い、さらに $L_{X_1}$ を施す。
-$X_2\to X_3$ との合成は同じ円の単位との積なので
-\[
- R\operatorname{Hom}(X_1,X_2)\longrightarrow
- R\operatorname{Hom}(X_1,X_3)
-\]
-は擬同型である。従って $L_{X_1}$ は第二の球面を保ち、
-$\langle X_2,X_3\rangle$ 上で充満忠実だから、この球面は
-$(*)$ の前二対象の錐となる。これで各腕の向きが決まる。
-$E_{\nu j}=\Gamma_{\nu j}-\Gamma_{\nu,j+1}$ なので、$j=1,2$ に対し
-\[
- 0\longrightarrow D_{\nu,j+1}\longrightarrow D_{\nu j}
-     \longrightarrow\OO_{E_{\nu j}}(-1)\longrightarrow0
-\]
-を得る。第一射は全変換の差から得る標準射であり、
-\cite[命題5.2の証明]{fpHKS} の次数零の生成元である。
-
-以上の錐はすべて $U$ に台を持つ。局所化の後で
-$\OO(-2H_0)$ をテンソルすると、中央の次数は $-1,0$ に変わり、
-各腕の次数は変わらない。球面を個別にシフトして命題の表示を得る。
-命題\ref{prop:arms}と命題\ref{prop:arms-directed}を適用すると、
-順方向の射は次数零に集中する。系\ref{cor:arms}の証明の最後と同じく、
-最小模型で関手の高次成分は消え、包含についての結論を得る。
-\end{proof}
+その計算は第\ref{sec:marked}節の証明の後半で行う。
+そこでは有向圏との比較が個々の錐を保ったまま停止解除に降りることを仮定せず、
+変異前の十二の路を固定して余芯からの射と境界への制限によって八対象を識別する。
 
 \begin{remark}\label{rem:fm-path-scope}
 ここで固定したのは定義\ref{def:fm-paths}の路の語である。

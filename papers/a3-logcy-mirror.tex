@@ -18,6 +18,7 @@
 \newtheorem{assumption}[theorem]{仮定}
 \newtheorem{example}[theorem]{例}
 \newtheorem{conjecture}[theorem]{予想}
+\newtheorem{claim}[theorem]{主張}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
@@ -38,9 +39,9 @@
 \DeclareMathOperator{\HW}{HW}
 \DeclareMathOperator{\id}{id}
 \title{Fermat 三次曲面の補集合と Hesse 族\\
-\large 巻数付きコホモロジー環と特殊 Lagrange トーラス}
+\large wrapped ミラー対称性と特殊 Lagrange トーラス}
 \author{}
-\date{2026年12月25日\quad v0.5}
+\date{2026年12月25日\quad v0.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -61,8 +62,11 @@ Hesse 族のパラメータを二変数の積に置き換えた商スタック�
 $O(e^{-c\sqrt{r_H}})$ になる。周期比の第一 Fourier 成分により、
 ミラーの角度平均の方程式には最適指数 $4\pi$ の誤差が生じる。
 圏論側では、穿孔された底のハンドル表示と旗の圏を使い、
-三項の射の次数から消滅球面の巡回順を決定する。全 wrapped HMS については
-幾何的な関手と対象の同定を明示した条件付きの結果を与える。大域 SYZ は扱わない。
+三項の射の次数から消滅球面の巡回順を決定する。一臨界点の挿入の右随伴から
+球面を回収し、補助束の十二の余芯で八球面を識別する。
+さらに例外濾過の十二の係数がそれぞれ高々一次元で境界への制限が消える
+球面的対象を、シフトを除き九十個に分類する。
+全体を合わせて整数次数付き全 wrapped HMS の証明案を与える。大域 SYZ は扱わない。
 \end{abstract}
 
 \section{はじめに}
@@ -138,10 +142,10 @@ $e_1,e_2,e_3,-(e_1+e_2+e_3)$、残る $T=0$ の像は零である。
 座標面の三乗 $a^3,b^3,c^3$ を加える式が自然に現れる。
 これは構成の動機であり、円板計数の結論ではない。
 
-\begin{conjecture}\label{conj:hms}
+\begin{claim}[定理\ref{thm:closed-bridge}で証明案を与える]\label{conj:hms}
 $\Omega$ で次数を定めた $X$ に対し、$\W^\pi(X)\simeq\Perf(\mathcal Y)$
 という整数次数付き同値が存在する。
-\end{conjecture}
+\end{claim}
 
 \begin{theorem}\label{thm:ring}
 $SH^*(X;\C)$ と $\HH^*(\Perf(\mathcal Y))$ は巻数を保つ次数付き
@@ -189,7 +193,7 @@ Landau--Ginzburg 模型が得られる。これはシンプレクティック側
 $E$ の任意の原始方向から局所的な特殊 Lagrange トーラス束を得る
 （定理\ref{thm:sl-local}）。閉ファイバーの周期が張る格子の全周期格子内の
 指数は九である（命題\ref{prop:sl-periods}）。この計量に関する主張は
-予想\ref{conj:hms}に依存しない。パンツの被覆群が位相に及ぼす作用は
+主張\ref{conj:hms}に依存しない。パンツの被覆群が位相に及ぼす作用は
 大域化を制約する（系\ref{cor:sl-phase}）。
 
 第\ref{sec:end}節では各原始方向を固定し、この局所族を貼る。
@@ -229,26 +233,43 @@ $O(e^{-c\sqrt{r_H}})$ まで改善する。この精度でも平均が満たす�
 厳密な交換のもとで $X$ 側の Legendre 変換の Hessian の振動を
 二次式で検出することを示す。
 
-最後の四節では圏同値に戻る。
+第\ref{sec:arms}節以降では圏同値に戻る。
 Keating \cite[§7.2]{faLT} の八つの消滅サイクルの有向代数に対し、
 Bridgeland--King--Reid \cite{faBKR} の変換を双対と直線束で調整して
 八つの層を同時に比較する。二文献間の標識には非零積に由来する注意が要る。
-さらに Christ \cite[Theorem 6.1]{fcChrist} の旗による記述と
-Ganatra--Pardon--Shende \cite[Example 1.22]{GPS} の環帯の計算を使い、
-二関手を同じファイバーの同値のもとで比較する。
+Christ \cite[Theorem 6.1]{fcChrist} の旗と
+Ganatra--Pardon--Shende \cite[Example 1.22]{GPS} の環帯の計算が
+関手比較の出発点になる。
 Giroux--Pardon \cite[§6.2]{fsGP} の変形を正則値を穿孔した底で行い、
 八つのハンドルを付けた後で底を切ると、環帯との積と Lefschetz セクターの
 貼合せが得られる（命題\ref{prop:annulus}）。
 これにより全 wrapped HMS の十分条件を、順序付き八球面が一つの同値で
 充満例外列の像に移ることに絞る（系\ref{cor:fs-mark}）。
-命題\ref{prop:fm-paths}は補助束の明示した路に対しこの種の同定を与える。
-ここで \cite[命題2.2]{fgKeating} は八球面が適切な順で原特異点の
-distinguished basis になることを与える。順序そのものは、軌道体直線の
-例外列の三項に関する次数の制約（補題\ref{lem:three-degree}）から回収できる。
-異なる Morse 化は Hurwitz 移動に帰着し、停止円板の計算が
-時計回りの順を指定する。これらを用いた定理\ref{thm:closed-bridge}は
-幾何的な入力を明示した条件付きの主張で、特に一臨界点の関手を
-どの標識で使うかを注意\ref{rem:one-critical}に記す。
+一臨界点について、Sylvan \cite[定理1.3]{Sy} は球関手とモノドロミーを、
+van Koert \cite[定理4.4]{foVK} は手術後の頁の捻りを与える。
+補題\ref{lem:recovery}では随伴の三角により、この情報から
+右随伴の値を回収する。複素二次元のファイバーと補助束の穿孔トーラスの双方で
+同じ星形の降下を使える（命題\ref{prop:star}）。
+補助束に対する Hacking--Keating \cite[定理4.1、4.7、§4.5]{HK}
+の比較のうち、ここでは穿孔トーラスの同値を入力とし、停止解除の核を
+随伴で求める。異なる基底での同値の整合性は、十二の余芯からの射と
+境界への制限の消滅により一つの例外列の中で八つの対象を識別して解決する
+（命題\ref{prop:fm-paths}）。Keating \cite[命題2.2]{fgKeating} の
+distinguished basis の巡回順は、軌道体直線の例外列の三項の次数に関する制約
+（補題\ref{lem:three-degree}）で決まる。Hurwitz 移動と停止円板の順序を
+合わせて定理\ref{thm:closed-bridge}を得る。幾何的な比較のうち
+再検証を要する点を注意\ref{rem:one-critical}に記す。
+
+この過程で、曲面 $Y_{3,3,3}$ における球面的対象について
+圏同値に依存しない分類も得られる（定理\ref{thm:ninety}）。
+Hacking--Keating \cite[予想1.4]{fpHKS} の述べる球面捻りの軌道の予想を、
+境界と交わらず、固定した例外濾過の各係数が高々一次元の場合に証明する。
+係数の台の大きさは二、五、八に限られ、それぞれ九、五十四、二十七個である。
+最後の二十七個の構成には中心成分を二重にした因子が現れる。
+吹き上げ点を動かすと三点を通る直線と三辺に接する二次曲線の存在が
+個数を決め、一般には九個、非自明な二捩れでは三十六個となる。
+系\ref{cor:wall}では任意の三本の腕の長さについて個数を与える。
+補助束側では各対象に具体的な matching sphere を与える（系\ref{cor:ninety}）。
 
 \input{sections/fermat-sh}
 \input{sections/fermat-hh}
@@ -262,6 +283,8 @@ distinguished basis になることを与える。順序そのものは、軌道
 \input{sections/fermat-paths}
 \input{sections/fermat-cup}
 \input{sections/fermat-sector}
+\input{sections/fermat-single}
+\input{sections/fermat-marked}
 \input{sections/fermat-order}
 \begingroup
 \small

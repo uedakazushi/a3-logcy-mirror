@@ -242,12 +242,17 @@ $H'(\log|z|)\,d\arg z$ の係数を動径変数とすれば、外端の係数が
 従って円板側は \cite[脚注5]{GPS} の Lefschetz セクター、
 環帯側は $M_P\times P_{\mathrm{an}}$ である。
 両者の共通の襟の還元は同じ $M_P$ である。
+実際、底の帯に余接座標 $(t,p)$ を取ると原始形式は
+$\varepsilon\lambda_{M_P}+p\,dt$ であり、反対側からの座標変換は
+$(x,t,p)\mapsto(x,-t,-p)$ と取れる。ここにファイバー方向の
+モノドロミーはなく、ハンドル近くの Gray 同位の台も帯から離せる。
 $\C$ の負の実軸側に停止点を置く円板と、外端に停止点を持つ環帯、
 およびこれらと $M_P$ の積と臨界ハンドル付加はすべて
 Weinstein 変形類を持つ。全体の残存停止集合は空で、共通の超曲面の近傍は
 $M_P\times T^*[0,1]$ の形であり、両側の凸化も Weinstein 変形類を持つ。
 従って \cite[Example 12.22, Theorem 1.28]{GPS} の二領域の降下が使える。共通の襟の安定化を通る挿入は
-それぞれ cup と外端の弧との外積である。
+それぞれ cup と環帯の実際の襟の挿入である。
+後者と外端の弧との外積の比較は補題\ref{lem:collar-choice}で行う。
 
 最後に、$\pi=sz$ の族では三形式は正則ファイバーの留数形式と
 $d z/z$ の外積として $s=0$ へ延びる。実際、$dP\wedge\eta_P=
@@ -256,17 +261,17 @@ $\Omega_P=(dz/z)\wedge\eta_P$ で、$\eta_P$ の選択の差は消える。
 $M_P$ は $M$ と同じく単連結で、環帯の次数は一周の巻数で決まる。
 上の環帯の同一視は外端の向きを保ち、$dz/z$ はその向き付けた接線上で
 巻数零なので、穿孔側には補題\ref{lem:fc-puncture}の次数が入る。
-指数三ハンドルの付加は一次コホモロジーを変えず、
+指数三ハンドルの付加では次数一、二の相対コホモロジーが消えるので、
 二乗標準束の自明化の延長に新たな選択は生じない。
 従って降下は指定した整数次数で成立する。
 \end{proof}
 
 \subsection{順序付き対象に残る条件}
 \begin{corollary}\label{cor:fs-mark}
-命題\ref{prop:annulus}の球面を第\ref{sec:cup}節の星の中心で外部辺の次から読む順に取る。
+命題\ref{prop:annulus}の球面を第\ref{sec:cup}節の星の中心で外部辺の次から時計回りに読む順に取る。
 増強付き同値 $\W^\pi(M)\simeq\Perf(\mathcal T)$ がこの列を、
 ある充満例外列の $i_*$ による像に、個別のシフトを除き送れば、
-予想\ref{conj:hms}が成り立つ。ここで充満例外列の強さは要らない。
+主張\ref{conj:hms}が成り立つ。ここで充満例外列の強さは要らない。
 さらに対象列のこの条件は、次の二種の隣接対の置き換えで保たれる。
 $A,B$ は隣接する順に取った二対象、$Q=\operatorname{RHom}(A,B)$ は完全な係数複体とする。
 \[
@@ -279,7 +284,8 @@ $A,B$ は隣接する順に取った二対象、$Q=\operatorname{RHom}(A,B)$ は
 写像は評価と余評価である。
 \end{corollary}
 \begin{proof}
-前半は命題\ref{prop:annulus}、命題\ref{prop:cup}とその後の議論、
+前半は命題\ref{prop:annulus}、命題\ref{prop:cup}、
+後述の命題\ref{prop:star}（外部の自己同値の吸収は定理\ref{thm:closed-bridge}の証明を参照）、
 補題\ref{lem:fc-puncture}および命題\ref{prop:fg-glue}から従う。
 後半について、シフトは例外列に組み込む。
 命題\ref{prop:cup}の証明から、例外対の順方向の射複体を $i_*$ は保つ。
